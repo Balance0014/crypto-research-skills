@@ -23,7 +23,7 @@ Tell the user where Bitcoin and the wider market sit in their cycles, using the 
 
 ## How to fetch
 
-The files, their URLs and what each one holds are in [references/data.md](references/data.md). They are JSON on raw.githubusercontent.com, 5 to 25 KB each, so any fetch tool can read them. Prefer a fetch that shows raw JSON (`curl -s <url>` in a shell); with a summarizing web-fetch tool, ask for the exact fields.
+The files, their URLs and what each one holds are in [references/data.md](references/data.md). They are JSON on raw.githubusercontent.com, 5 to 25 KB each, so any fetch tool can read them. Prefer a fetch that shows raw JSON (`curl -s <url>` in a shell); with a summarizing web-fetch tool, ask for the exact fields. In `jq`, Chinese keys need bracket syntax: `.["显示"]["节奏"]`, not `.显示.节奏`, which fails to compile.
 
 ## Steps
 

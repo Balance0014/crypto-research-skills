@@ -4,7 +4,7 @@
 
 Base URL: `https://raw.githubusercontent.com/Balance0014/cycle-board-public/main/`
 
-Use the percent-encoded form for the paths with Chinese characters.
+Use the percent-encoded form for the paths with Chinese characters. In `jq`, read Chinese keys with brackets, for example `jq '.["显示"]["节奏"]["信号"]' board4.json`; the dot form `.显示` doesn't compile.
 
 | File | URL path | What it holds |
 | --- | --- | --- |
