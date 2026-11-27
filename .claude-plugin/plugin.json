@@ -2,7 +2,7 @@
   "name": "crypto-research",
   "displayName": "Crypto Research Skills",
   "description": "Crypto research skills: check a token for rug-pull and honeypot signs, see where the Bitcoin cycle stands with historical counts, and track how far a chain is on post-quantum cryptography. Free public data, no API keys, facts and sources only, not financial advice.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Balance Zhao",
     "url": "https://x.com/balance0014"

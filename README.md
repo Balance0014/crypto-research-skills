@@ -40,7 +40,7 @@ What's different from other crypto bots and prompts:
 
 ## Sample answers
 
-Real data from November 27, 2026, 10:30 UTC, laid out the way each skill tells the agent to answer.
+Real data from November 27, 2026, laid out the way each skill tells the agent to answer: the rug checks at 10:52 UTC with the 0.1.1 rules, the others at 10:30 UTC.
 
 <details>
 <summary><b>token-rug-check</b> on PEPE (Ethereum) and BONK (Solana)</summary>
@@ -50,32 +50,38 @@ Real data from November 27, 2026, 10:30 UTC, laid out the way each skill tells t
 $PEPE (Ethereum) · pool age 1322d · mcap $1.50B
 
 🟡 Top holders own 36% (pool, lockers and burn left out)
+ℹ️ May include exchange wallets: 9 of 9 have no label (largest 11.9%); GoPlus lists it on Binance and Coinbase
 ✅ Not flagged as a honeypot
-✅ Ownership renounced, so owner-only functions can't be called
-✅ Liquidity 99% locked or burned
-👥 580,917 holders
+✅ Ownership renounced, so nobody can use these owner switches: pause transfers, blacklist wallets
+✅ Liquidity 99% locked or burned · LP-token pools (GoPlus)
+👥 580,917 holders (GoPlus)
 🪙 Supply 420.7T
-💧 $23.8M liquidity · 24h vol $851K · 264 buys / 375 sells · 24h +2%
+💧 $23.8M liquidity · 24h vol $874K · 270 buys / 374 sells · 24h +2.7%
 🔗 Site https://www.pepe.vip/ · X https://twitter.com/pepecoineth
 
-Data from GoPlus and DexScreener, 2026-11-27 10:30 UTC. Not a prediction and not financial advice.
+Data from DexScreener and GoPlus, 2026-11-27 10:52 UTC. Not a prediction and not financial advice.
 ```
 
 ```text
-🟡 Caution · 3 warnings
-$Bonk (Solana) · pool age 1432d · mcap $194.5M
+🟡 Caution · 2 warnings
+$Bonk (Solana) · pool age 1432d · mcap $194.6M
 
 🟡 Name and logo can be changed
 🟡 Top holders own 41% (pool, lockers and burn left out)
-🟡 Only 21% of the liquidity is locked or burned
+ℹ️ May include exchange wallets: 10 of 10 have no label (largest 10.4%)
 ✅ Mint authority revoked
-👥 1,020,041 holders
+🔓 Liquidity 21% locked or burned · all pools, by value (RugCheck); LP spread across 94 wallets
+👀 48 linked insider wallets, 0.3% of supply
+👥 1,020,041 holders (GoPlus)
 🪙 Supply 88.0T
-💧 $219K liquidity · 24h vol $120K · 3,849 buys / 3,566 sells · 24h 0%
+📋 Project says: "The Official Bonk Inu token" (unverified)
+💧 $219K liquidity · 24h vol $119K · 3,814 buys / 3,564 sells · 24h +1.1%
 🔗 Site https://www.bonkcoin.com · X https://twitter.com/bonk_inu
 
-Data from GoPlus, RugCheck and DexScreener, 2026-11-27 10:30 UTC. Not a prediction and not financial advice.
+Data from DexScreener, GoPlus and RugCheck, 2026-11-27 10:52 UTC. Not a prediction and not financial advice.
 ```
+
+BONK's card uses RugCheck's full report, which an agent with a shell reads. 94 wallets provide its liquidity, so the low lock share is a fact line rather than a warning, and the creator's leftover 146,082 BONK (far under 0.1% of supply) isn't flagged. Without a shell, the liquidity line stays a warning and the card shows 3.
 
 PEPE's address also exists on PulseChain, a fork that copied Ethereum's state, and DexScreener returned more PulseChain copies (16) than Ethereum pairs (14). The skill keeps only the chain the user names, or the supported chains, before it picks a pool.
 
@@ -160,6 +166,8 @@ What leaves your machine: the token address or chain name you asked about goes t
 ## Limits
 
 - New tokens often have no GoPlus data yet, and the card then says the contract checks are missing.
+- The top-holder share counts every unlabeled wallet, and exchange wallets are often unlabeled. The card says so when that may apply.
+- DexScreener returns at most 30 pairs per request, so for a token with hundreds of pools the card reports the deepest of those 30, and a ticker search may not show every token using that ticker.
 - The Cycle Board's public copy updates when it's run, not on a fixed schedule. The skill shows the data date, marks anything older than 7 days as stale and adds a live price.
 - The post-quantum map lists networks that already use post-quantum cryptography. For large chains such as Bitcoin and Ethereum, the skill gives what the primary sources say, without a rating.
 

@@ -9,6 +9,11 @@ All four are free and need no API key. Each answers with JSON. Send a plain GET;
 
 Both return `{ "pairs": [ ... ] }`. If the token lookup returns no pairs, try the search with the address, because a pasted pair address sometimes only shows up there.
 
+**At most 30 pairs per request.** Both endpoints stop at 30 pairs (on 2026-11-27: 30 for PEPE's address, 30 for BONK's, whose RugCheck report lists 1,287 pools, and 30 for a search for "PEPE"). So:
+
+- When exactly 30 pairs come back, the list may be cut off. The card's pool is the deepest of the pairs returned, and its liquidity figure is that one pool's, not the token's total.
+- A name or ticker search shows only the first 30 pairs. Tell the user other tokens with the same ticker may exist beyond them.
+
 **Pick one pair, in this order:**
 
 1. Keep only pairs on the eight supported chains below. If the user named a chain, keep only pairs on that chain. Do this first: forks such as PulseChain copy Ethereum token addresses, so the same address can return more copycat pools on the fork than real ones on Ethereum (on 2026-11-27, PEPE's address returned 16 PulseChain pairs and 14 Ethereum pairs).
@@ -40,17 +45,17 @@ If a healthy answer has no data and came back fast, it's fine to try once more a
 
 Flags come back as strings: `"1"` means yes, `"0"` means no. On Solana most flags are objects like `{"status": "1", "authority": [...]}`: read `status`.
 
-**EVM fields:** `is_honeypot`, `buy_tax`, `sell_tax` (ratios: `0.05` is 5%), `cannot_sell_all`, `is_open_source`, `hidden_owner`, `can_take_back_ownership`, `is_proxy`, `owner_address`, `is_mintable`, `transfer_pausable`, `is_blacklisted`, `slippage_modifiable`, `personal_slippage_modifiable`, `owner_change_balance`, `trading_cooldown`, `selfdestruct`, `holders` (top 10: `address`, `tag`, `is_locked`, `percent` as a ratio), `holder_count`, `total_supply`, `lp_holders` (`address`, `is_locked`, `percent`).
+**EVM fields:** `is_honeypot`, `buy_tax`, `sell_tax` (ratios: `0.05` is 5%), `cannot_sell_all`, `is_open_source`, `hidden_owner`, `can_take_back_ownership`, `is_proxy`, `owner_address`, `is_mintable`, `transfer_pausable`, `is_blacklisted`, `slippage_modifiable`, `personal_slippage_modifiable`, `owner_change_balance`, `trading_cooldown`, `selfdestruct`, `holders` (top 10: `address`, `tag`, `is_locked`, `percent` as a ratio), `holder_count`, `total_supply`, `lp_holders` (`address`, `is_locked`, `percent`; holders of the pool's LP tokens, so Uniswap v3 and v4 style pools aren't included), `is_in_cex` (`listed` and `cex_list`: centralized exchanges that list the token).
 
-**Solana fields:** `non_transferable`, `mintable`, `freezable`, `balance_mutable_authority`, `transfer_hook` (a list; non-empty means set), `transfer_fee.current_fee_rate.fee_rate` and `transfer_fee.scheduled_fee_rate[].fee_rate` (ratios), `transfer_fee_upgradable`, `closable`, `metadata_mutable`, `holders`, `holder_count`, `total_supply`, `metadata.description`.
+**Solana fields:** `non_transferable`, `mintable`, `freezable`, `balance_mutable_authority`, `transfer_hook` (a list; non-empty means set), `transfer_fee.current_fee_rate.fee_rate` and `transfer_fee.scheduled_fee_rate[].fee_rate` (ratios), `transfer_fee_upgradable`, `closable`, `metadata_mutable`, `holders` (top 10: `account` is the owner, `token_account` the token account, plus `tag`, `is_locked` and `percent` as a ratio: `0.1040` is 10.4%), `holder_count`, `total_supply`, `metadata.description`.
 
 ## RugCheck: Solana only
 
 - Summary (small, works with any fetch tool): `https://api.rugcheck.xyz/v1/tokens/<mint>/report/summary`
 
-Returns `risks` (each with `name`, `description`, `level` of `warn` or `danger`), `score`, `score_normalised` and `lpLockedPct` (locked or burned share of the main pool's liquidity, 0 to 100).
+Returns `risks` (each with `name`, `description`, `level` of `warn` or `danger`), `score`, `score_normalised` and `lpLockedPct`: the locked or burned share of the token's liquidity across all its pools, weighted by US-dollar value, 0 to 100. (Checked on 2026-11-27 against the full report for BONK: locked dollars over total dollars in all 1,287 pools gave 21.26%, the same as the summary. The deepest single pool read 0%.)
 
-Optional, only with a shell: the full report at `https://api.rugcheck.xyz/v1/tokens/<mint>/report` adds insider wallets, creator holdings and the number of LP providers. It can be several megabytes, so filter it, for example:
+Optional, only with a shell: the full report at `https://api.rugcheck.xyz/v1/tokens/<mint>/report` adds insider wallets, creator holdings and the number of LP providers. Its `totalHolders` counts differently from GoPlus (2,118,440 against 1,020,041 for BONK on 2026-11-27); the card uses GoPlus's count only. It can be several megabytes, so filter it, for example:
 
 ```text
 curl -s https://api.rugcheck.xyz/v1/tokens/<mint>/report | jq '{rugged, totalHolders, totalLPProviders, creatorBalance, graphInsidersDetected, supply: .token.supply, insiderAmounts: [.insiderNetworks[]?.tokenAmount]}'

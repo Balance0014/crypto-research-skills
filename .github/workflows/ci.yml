@@ -50,6 +50,20 @@ jobs:
               print(f"ok {name} ({len(desc)} chars)")
           EOF
 
+      - name: One version everywhere (installs are pinned to it, so a release must bump all of them)
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, re
+          v = json.load(open(".claude-plugin/plugin.json"))["version"]
+          m = json.load(open(".claude-plugin/marketplace.json"))["metadata"]["version"]
+          assert m == v, f"marketplace.json says {m}, plugin.json says {v}"
+          for p in sorted(pathlib.Path("skills").glob("*/SKILL.md")):
+              s = re.search(r'^  version: "([^"]+)"', p.read_text(encoding="utf-8"), re.M).group(1)
+              assert s == v, f"{p} says {s}, plugin.json says {v}"
+          assert f"## {v} (" in pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8"), f"CHANGELOG.md has no {v} entry"
+          print("ok", v)
+          EOF
+
       - name: No leftover placeholders
         run: |
           if git grep -n -E 'EXAMPLE_TODO|TODO\(' -- ':!.github'; then exit 1; fi

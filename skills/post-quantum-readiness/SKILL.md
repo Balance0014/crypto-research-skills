@@ -4,7 +4,7 @@ description: Report how far a blockchain is on post-quantum (quantum-resistant) 
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.0"
+  version: "0.1.1"
   source: https://github.com/Balance0014/crypto-research-skills
   data-from: https://github.com/Balance0014/post-quantum-blockchains
 ---
@@ -72,3 +72,10 @@ Sources checked <date>. Not a security rating or a price signal.
 ```
 
 Keep answers short. Offer the full source list if the user wants it.
+
+## Timing and buy or sell questions
+
+"Should I buy QRL because it's quantum-resistant?", "will quantum news pump this coin?", "is it time to sell my Bitcoin before quantum computers arrive?":
+
+- Say plainly that you don't give buy or sell advice and don't judge timing. Post-quantum status says nothing about price.
+- Then give the facts in the usual format: what is deployed, where, since when, with its limits and sources.
