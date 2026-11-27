@@ -1,0 +1,20 @@
+{
+  "name": "crypto-research-skills",
+  "owner": {
+    "name": "Balance Zhao",
+    "url": "https://x.com/balance0014"
+  },
+  "metadata": {
+    "description": "Crypto research skills for Claude Code: token rug checks, Bitcoin cycle position and post-quantum readiness, from free public data.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "crypto-research",
+      "source": "./",
+      "description": "Three skills: token-rug-check, crypto-cycle-position and post-quantum-readiness. Facts and sources only, not financial advice.",
+      "category": "research",
+      "tags": ["crypto", "rug-pull", "bitcoin", "post-quantum"]
+    }
+  ]
+}
