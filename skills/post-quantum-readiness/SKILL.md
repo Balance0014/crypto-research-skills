@@ -4,7 +4,7 @@ description: Report how far a blockchain is on post-quantum (quantum-resistant) 
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.1"
+  version: "0.1.2"
   source: https://github.com/Balance0014/crypto-research-skills
   data-from: https://github.com/Balance0014/post-quantum-blockchains
 ---

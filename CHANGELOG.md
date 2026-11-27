@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-11-27)
+
+- telegram-rug-checker now counts holders (GoPlus only), Solana liquidity lock (all pools, by value) and creator holdings (0.1% of supply or more) the same way as `token-rug-check`, so `rules.md` no longer lists those as differences. Two card lines remain skill-only: the renounced-owner switch list and the exchange-wallet note.
+- `token-rug-check`: if RugCheck's full report has no supply figure, any creator balance is still reported, as in the bot.
+
 ## 0.1.1 (2026-11-27)
 
 Fixes from a test in a fresh Claude Code session: six plain-language questions, each skill picked up on its own.

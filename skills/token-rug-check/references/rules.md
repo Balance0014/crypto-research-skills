@@ -1,6 +1,6 @@
 # Rules for token-rug-check
 
-These are the rules of [telegram-rug-checker](https://github.com/Balance0014/telegram-rug-checker) (`src/card.js`), written out in full so an agent can apply them. Everything you need is on this page: you don't need to read the bot's code. Where this skill counts differently from the bot, the last section says so.
+These are the rules of [telegram-rug-checker](https://github.com/Balance0014/telegram-rug-checker) (`src/card.js`), written out in full so an agent can apply them. Everything you need is on this page: you don't need to read the bot's code. The bot counts holders, liquidity lock and creator holdings the same way; the last section lists the two card lines only this skill adds.
 
 🔴 is a red flag, 🟡 a warning, ✅ a passed check. Lines with other emoji are plain facts and don't count toward the verdict.
 
@@ -82,7 +82,7 @@ where `<m>` is the number of counted wallets, `<n>` how many of them have no tag
 
 Then the facts:
 
-- `👥 <holder_count> holders (GoPlus)`. Always GoPlus's `holder_count`, on every chain, and say so on the line. Other sources count differently (see the last section), so never mix them.
+- `👥 <holder_count> holders (GoPlus)`. Always GoPlus's `holder_count`, on every chain, and say so on the line. Other sources count differently (on 2026-11-27 RugCheck counted 2,118,440 BONK holders against GoPlus's 1,020,041), so never mix them.
 - `🪙 Supply <total_supply>` (as 420.7T, 88.0T, 1.2B).
 
 ## Liquidity lock
@@ -110,7 +110,7 @@ With no `lp_holders` (EVM) or no `lpLockedPct` (Solana), there is no liquidity-l
 
 - `rugged` true: 🔴 RugCheck marks this token as rugged
 - Insider share = sum of `insiderNetworks[].tokenAmount` ÷ `token.supply` × 100. Over 100% (overlapping networks): 🟡 Linked insider networks overlap, so their share of supply can't be measured. 20% or more: 🔴 Linked insider wallets hold X% of supply. 5% or more: 🟡 same. Otherwise, if any insiders: a fact line `👀 N linked insider wallets, X% of supply`.
-- Creator share = `creatorBalance` ÷ `token.supply` × 100 (both are in raw units, so no decimals step), compared at one decimal place. 0.1% or more: `🟡 Creator still holds X% of supply`. Under 0.1%: no line. Creators often keep a leftover dust balance, and a warning for it would only inflate the count.
+- Creator share = `creatorBalance` ÷ `token.supply` × 100 (both are in raw units, so no decimals step), compared at one decimal place. 0.1% or more: `🟡 Creator still holds X% of supply`. Under 0.1%: no line. Creators often keep a leftover dust balance, and a warning for it would only inflate the count. If `token.supply` is missing, any balance over 0 gives `🟡 Creator still holds tokens`.
 - `totalLPProviders`: used by the liquidity-lock rule above.
 
 ## What the rules don't cover
@@ -119,11 +119,7 @@ Contract checks can't see a team that walks away, holders who dump a clean token
 
 ## Where this skill differs from telegram-rug-checker
 
-The verdict rules are the bot's. These readings differ, so the card works with any fetch tool and says where each number comes from:
+Holder count, liquidity lock and creator holdings are counted the same way in both (the bot was aligned on 2026-11-27). Only two card lines differ, and neither changes the counts or the verdict:
 
-| Reading | This skill | The bot | Example, BONK on 2026-11-27 |
-| --- | --- | --- | --- |
-| Holder count | GoPlus `holder_count` on every chain | RugCheck's `totalHolders` on Solana when it has the full report | GoPlus 1,020,041; RugCheck 2,118,440 |
-| Solana liquidity lock | RugCheck summary: all pools, by value | Full report: only the pool with the most liquidity | 21% (all 1,287 pools); 0% (the deepest pool) |
-| Creator still holds tokens | Only at 0.1% of supply or more | Any balance | 146,082 BONK, about 0.0000002% of supply: no line here, a warning in the bot |
-| Renounced owner, exchange wallets | Names the switches nobody can use, and notes unlabeled wallets may be exchanges | Neither line | Card text only; the counts don't change |
+- With ownership renounced, the skill names the owner switches nobody can use; the bot only says owner-only functions can't be called.
+- The skill adds the "May include exchange wallets" line under a top-holder warning; the bot lists exchange wallets as a known gap in its README.

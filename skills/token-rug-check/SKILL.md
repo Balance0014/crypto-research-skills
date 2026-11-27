@@ -4,7 +4,7 @@ description: Check a crypto token contract for rug-pull and honeypot signs befor
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.1"
+  version: "0.1.2"
   source: https://github.com/Balance0014/crypto-research-skills
   rules-from: https://github.com/Balance0014/telegram-rug-checker
 ---
