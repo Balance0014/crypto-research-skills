@@ -4,6 +4,8 @@
 
 [中文说明](README.zh-CN.md) · MIT · Markdown only: no code to run, no API keys · by [Balance Zhao](https://x.com/balance0014)
 
+![A rug-pull check on PEPE flags one warning (top holders own 36%), and Bitcoin sits at 0.88x its 200-week average, a level after which price was higher a year later in 4 of 4 past cases](docs/demo.svg)
+
 ```text
 npx skills add Balance0014/crypto-research-skills
 ```
@@ -35,6 +37,101 @@ What's different from other crypto bots and prompts:
 | [`token-rug-check`](skills/token-rug-check/SKILL.md) | "Check `<address>` for rug-pull signs" | Honeypot flag, buy and sell tax, what the owner can still change, top-holder share, liquidity lock and a market line, as one red, yellow or green card. Solana plus Ethereum, BSC, Base, Polygon, Arbitrum, Optimism and Avalanche | DexScreener, GoPlus, RugCheck, honeypot.is |
 | [`crypto-cycle-position`](skills/crypto-cycle-position/SKILL.md) | "Where is Bitcoin in its cycle?" | Price against the 200-week average, the drop from the cycle top, past cycles, what happened after similar moments (K of N, next to the base rate), the US four-year cycle and macro context | [Cycle Board](https://github.com/Balance0014/cycle-board-public) results, live price from Coinbase |
 | [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | "Is Algorand quantum-resistant?" or "What is Bitcoin doing about quantum computers?" | The scheme a chain uses, whether it's on by default, opt-in or testnet only, its limits, sources and review date. For chains not in the map: what the primary sources say, with no rating | [Post-Quantum Blockchains map](https://github.com/Balance0014/post-quantum-blockchains) |
+
+## Sample answers
+
+Real data from November 27, 2026, 10:30 UTC, laid out the way each skill tells the agent to answer.
+
+<details>
+<summary><b>token-rug-check</b> on PEPE (Ethereum) and BONK (Solana)</summary>
+
+```text
+🟡 Caution · 1 warning
+$PEPE (Ethereum) · pool age 1322d · mcap $1.50B
+
+🟡 Top holders own 36% (pool, lockers and burn left out)
+✅ Not flagged as a honeypot
+✅ Ownership renounced, so owner-only functions can't be called
+✅ Liquidity 99% locked or burned
+👥 580,917 holders
+💧 $23.8M liquidity · 24h vol $851K · 264 buys / 375 sells · 24h +2%
+🔗 Site https://www.pepe.vip/ · X https://twitter.com/pepecoineth
+
+Data from GoPlus and DexScreener, 2026-11-27 10:30 UTC. Not a prediction and not financial advice.
+```
+
+```text
+🟡 Caution · 3 warnings
+$Bonk (Solana) · pool age 1432d · mcap $194.5M
+
+🟡 Name and logo can be changed
+🟡 Top holders own 41% (pool, lockers and burn left out)
+🟡 Only 21% of the liquidity is locked or burned
+✅ Mint authority revoked
+👥 1,020,041 holders
+💧 $219K liquidity · 24h vol $120K · 3,849 buys / 3,566 sells · 24h 0%
+🔗 Site https://www.bonkcoin.com · X https://twitter.com/bonk_inu
+
+Data from GoPlus, RugCheck and DexScreener, 2026-11-27 10:30 UTC. Not a prediction and not financial advice.
+```
+
+PEPE's address also exists on PulseChain, a fork that copied Ethereum's state, and DexScreener returned more PulseChain copies (16) than Ethereum pairs (14). The skill keeps only the chain the user names, or the supported chains, before it picks a pool.
+
+</details>
+
+<details>
+<summary><b>crypto-cycle-position</b>: "Where is Bitcoin in its market cycle?"</summary>
+
+```text
+Bitcoin cycle · Cycle Board data as of 2026-11-24 (board ran 2026-11-25) · live BTC $61,647 (Coinbase, 2026-11-27 10:30 UTC)
+
+Where price is
+- $59,791 on Nov 24 = 0.88x its 200-week average (below it). At today's live price, about 0.90x (estimate using the board's average of about $68,268).
+- 52% below this cycle's top ($124,824 close on 2025-10-06), 414 days after the top. Lowest close since: $58,525 on 2026-06-30 (-53%).
+- The last three cycle bottoms sat at 0.91x, 1.00x and 0.66x the 200-week average.
+
+What happened after similar moments (historical counts, not a forecast)
+- Broke below the 200-week average: price higher 1 year later in 4 of 4 cases since 2014 (base rate 69%), and 2 years later in 4 of 4 (base rate 80%). Held up better than the base rate, but only 4 cases. After a break, price fell up to a further 29% within the year.
+- Within a year of the top, fell more than 70% from it in 3 of 4 cycles (base rate 26%). Somewhat better than the base rate, not robust. This cycle's deepest so far is -53%.
+
+Four-year cycle (calendar years)
+- 2026, a midterm year: historically the weakest of the four (S&P 500 up in 21 of 38, Nasdaq 7 of 13); Bitcoin closed lower in 3 of 3.
+- 2027, a pre-election year: S&P 500 up in the first quarter in 31 of 38, Nasdaq 13 of 13; Bitcoin closed the year higher in 4 of 4.
+
+Alerts on now: Bitcoin is below its 200-week average. WTI's monthly average is up 68% from a year earlier; after past rises of 50% or more, a recession came at the time or within 2 years in 6 of 12 cases (base rate 34%).
+
+Historical frequencies from small samples, not a prediction and not financial advice.
+Data: Cycle Board (github.com/Balance0014/cycle-board-public), Coinbase.
+```
+
+</details>
+
+<details>
+<summary><b>post-quantum-readiness</b>: QRL, and Bitcoin (not in the map)</summary>
+
+```text
+QRL (QRL) · on mainnet, default transaction path · checked 2026-10-23
+
+Uses: XMSS (hash-based) for transaction signing.
+Mainnet since June 2018 (proof of work); QRL 2.0 (proof of stake) was on testnet at the time of the check. Crypto-agility is limited to hash-function choice and address descriptor fields, not switching between signature families.
+Limits: XMSS is stateful. The RFC size example is not QRL transaction serialization.
+
+Sources: https://www.theqrl.org/blog/happy-two-year-qrl-anniversary/, https://github.com/theQRL/QRL/blob/a98af67d8d525e4ae102f77dc41c0ec0fb66db80/src/qrl/crypto/xmss.py
+From the Post-Quantum Blockchains map, data as of 2026-10-23. Not a security rating or a price signal.
+```
+
+```text
+Bitcoin isn't in the Post-Quantum Blockchains map, which lists networks that already use post-quantum cryptography. No stage is assigned.
+
+What the primary sources show:
+- BIP-360, Pay-to-Merkle-Root (P2MR): Draft soft-fork specification. It adds no post-quantum signature; it removes Taproot's key-path spend so public keys stay off-chain until coins are spent. Not deployed on any Bitcoin network. https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
+- BIP-361, Post Quantum Migration and Legacy Signature Sunset: Draft, Informational. Proposes phasing out spends with today's signatures in stages. Not deployed. https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki
+
+Live today: nothing post-quantum. Proposed: the two drafts above.
+Sources checked 2026-11-27. Not a security rating or a price signal.
+```
+
+</details>
 
 ## Data sources
 

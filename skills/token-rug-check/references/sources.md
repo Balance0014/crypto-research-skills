@@ -9,10 +9,13 @@ All four are free and need no API key. Each answers with JSON. Send a plain GET;
 
 Both return `{ "pairs": [ ... ] }`. If the token lookup returns no pairs, try the search with the address, because a pasted pair address sometimes only shows up there.
 
-**Pick one pair:**
+**Pick one pair, in this order:**
 
-1. If three or more pairs have a price, find the median `priceUsd` and drop pairs priced more than 10x above or below it. One stale pool can throw the market cap off by orders of magnitude.
-2. Of the rest, take the pair with the deepest `liquidity.usd` on a supported chain.
+1. Keep only pairs on the eight supported chains below. If the user named a chain, keep only pairs on that chain. Do this first: forks such as PulseChain copy Ethereum token addresses, so the same address can return more copycat pools on the fork than real ones on Ethereum (on 2026-11-27, PEPE's address returned 16 PulseChain pairs and 14 Ethereum pairs).
+2. If three or more of the remaining pairs have a price, find their median `priceUsd` and drop pairs priced more than 10x above or below it. One stale pool can throw the market cap off by orders of magnitude.
+3. Of the rest, take the pair with the deepest `liquidity.usd`.
+
+If no pair is left after step 1, say which chains the token does trade on and that this skill doesn't cover them.
 
 **Fields used:** `chainId`, `baseToken.address`, `baseToken.symbol`, `pairAddress`, `liquidity.usd`, `volume.h24`, `txns.h24.buys`, `txns.h24.sells`, `priceChange.h24`, `pairCreatedAt` (milliseconds), `marketCap` (fall back to `fdv` and label it FDV), `info.websites[0].url`, `info.socials` (each has `type` and `url`; take the one whose type is `twitter` or `x`).
 

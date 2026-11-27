@@ -19,7 +19,7 @@ Use the percent-encoded form for the paths with Chinese characters.
 | Financial conditions | `results/board7.json` | Financial-conditions index and credit spread, and what followed in the past |
 | XEN supply | `results/xen.json` | How far XEN's circulating share has come, compared with SOL's supply path |
 
-Every `results/board*.json` has `数据截至` (data as of) at the top level of `显示` and a `最新数据` line describing how often its inputs update. Each value usually comes with `依据`: the evidence behind it. Use `依据` when you restate a conclusion.
+Every `results/board*.json` has `数据截至` (data as of) at the top level of `显示`, and most have a `最新数据` line describing how often their inputs update. The resonance table (`board0`) has no date of its own: use the dates of the boards it draws on, or `数据截至` in the status file. Each value usually comes with `依据`: the evidence behind it. Use `依据` when you restate a conclusion.
 
 **How fresh is it?** The board's public copy is updated when its maintainer runs it, not on a fixed schedule. Compare each `数据截至` with today and flag anything more than 7 days old as `STALE`.
 
