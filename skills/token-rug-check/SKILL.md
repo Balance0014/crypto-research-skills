@@ -4,7 +4,7 @@ description: Check a crypto token contract for rug-pull and honeypot signs befor
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.2"
+  version: "0.1.3"
   source: https://github.com/Balance0014/crypto-research-skills
   rules-from: https://github.com/Balance0014/telegram-rug-checker
 ---
@@ -13,7 +13,7 @@ metadata:
 
 Check a token contract for the on-chain signs that show up before many rug pulls: a token you can't sell, a high sell tax, an owner who can still change the rules, a few wallets holding most of the supply, liquidity that can be pulled. Then report what you found as one card, with the sources and the time of the check.
 
-The rules come from [telegram-rug-checker](https://github.com/Balance0014/telegram-rug-checker), an open-source bot with unit tests for every rule. This skill applies the same rules through your own web tools.
+The rules come from [telegram-rug-checker](https://github.com/Balance0014/telegram-rug-checker), an open-source bot with unit tests for every rule. This skill applies the same rules through your own web tools, and the card comes out word for word the same as the bot's.
 
 ## Ground rules
 
@@ -35,10 +35,10 @@ Prefer a fetch that shows you the raw JSON, such as `curl -s <url>` in a shell. 
 2. **Market data (DexScreener).** Look up the address. Pick the pair exactly as described in sources.md: supported chains first (only the user's chain, if they named one), then the price-outlier filter, then the deepest pool. DexScreener returns at most 30 pairs, so for a token with many pools this is the deepest of those returned. Take the chain from the pair's `chainId`, and the real token address from `baseToken.address`: people often paste a pair address copied from a chart. If there is no pair, stop and say so (and say whether DexScreener failed or answered with nothing). If the chain isn't one of the eight supported, say so and stop.
 3. **Contract security (GoPlus).** Query the EVM or Solana endpoint for the token address. Code `1` with data is a result. Codes `2` and `2021` mean GoPlus has no data yet (common for new tokens). Code `4029`, `5000`, a timeout or any other code is a failed lookup.
 4. **Second sources.**
-   - Solana: fetch the RugCheck summary for the mint (its risk list, and the locked share of liquidity across all pools). With a shell, also fetch the filtered full report from sources.md: the creator, insider and LP-provider rules need it.
+   - Solana: fetch the RugCheck summary for the mint (the locked share of liquidity across all pools). With a shell, also fetch the filtered full report from sources.md: the rugged, insider, creator and LP-provider rules need it.
    - Ethereum, BSC and Base: only if GoPlus failed or had no data, run the honeypot.is simulation as a fallback. Other EVM chains have no fallback.
 5. **Apply the rules** in [references/rules.md](references/rules.md). Each rule gives a red flag (🔴), a warning (🟡), a passed check (✅) or a plain fact line. Every rule and its exact wording is written out there; you don't need the bot's source code.
-6. **Write the card** in the format below, then one or two plain sentences that restate the biggest flags. Nothing more: no opinion on the project, no price talk.
+6. **Write the card** in the format below, with each line worded exactly as rules.md gives it, then one or two plain sentences that restate the biggest flags. Nothing more: no opinion on the project, no price talk.
 
 ## Card format
 
@@ -46,23 +46,15 @@ Prefer a fetch that shows you the raw JSON, such as `curl -s <url>` in a shell. 
 <verdict line>
 $<SYMBOL> (<Chain>) · pool age <age> · mcap <market cap>
 
-<one line per finding, red flags first, then warnings, passed checks and facts>
-👥 <holders> holders (GoPlus)
-🪙 Supply <total supply>
+<the finding lines, in the order rules.md lists them: missing data, contract checks, top holders, holder count, supply, liquidity lock, RugCheck full report>
 💧 <liquidity> liquidity · 24h vol <volume> · <buys> buys / <sells> sells · 24h <change>%
+📋 Project says: "<description>" (unverified)
 🔗 Site <url> · X <url>
 
-Data from <sources actually used>, <YYYY-MM-DD HH:MM> UTC. Not a prediction and not financial advice.
+Data from <sources used, in the order GoPlus, honeypot.is, RugCheck, DexScreener>, <YYYY-MM-DD HH:MM> UTC. Not a prediction and not financial advice.
 ```
 
-Verdict line, from the counts:
-
-- Any red flag: `🔴 High risk · <n> red flag(s)` plus ` + <n> warning(s)` if any.
-- Else any warning: `🟡 Caution · <n> warning(s)`.
-- Else, only when there are at least two passed checks, a trading pair, a liquidity-lock reading and a GoPlus result (plus a RugCheck answer on Solana): `🟢 No alarms raised · <n> checks passed`.
-- Else: `⚠️ No red flags, but too few checks ran to call it clean. Don't read this as safe.` and list what's missing.
-
-Format money in US dollars with a dollar sign: one decimal for millions (32.4M), two for billions (2.10B), none for thousands (950K). Show supply the same way without the sign (420.7T). Pool age is from `pairCreatedAt` in days (`1299d`) or hours under a day. Skip the 24h change if it's ±10,000% or more (that's almost always a stale pool). If the project describes itself, you may quote up to 140 characters as `📋 Project says: "…" (unverified)`.
+The verdict line, the number formats and when each line appears are in rules.md ("Head and verdict", "Market, project and links"). In short: any red flag makes it `🔴 High risk`, any warning `🟡 Caution`, and only a full set of checks with nothing found gives `🟢 No alarms raised`, never "safe". When too few checks ran, the verdict says so and the card lists what's missing.
 
 ## When the user asks for more
 

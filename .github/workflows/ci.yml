@@ -48,6 +48,10 @@ jobs:
               for ref in re.findall(r"\]\((references/[^)]+)\)", text):
                   assert (p.parent / ref).is_file(), f"{p}: missing {ref}"
               print(f"ok {name} ({len(desc)} chars)")
+          # Reference files aren't substituted, but text moves between them and SKILL.md: keep them clean too.
+          for r in sorted(pathlib.Path("skills").glob("*/references/*.md")):
+              assert not re.search(r"\$\d", r.read_text(encoding="utf-8")), f"{r}: $<digit> (move it to SKILL.md and it breaks)"
+          print("ok references")
           EOF
 
       - name: One version everywhere (installs are pinned to it, so a release must bump all of them)

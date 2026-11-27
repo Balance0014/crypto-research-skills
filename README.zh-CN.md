@@ -38,7 +38,7 @@ npx skills add Balance0014/crypto-research-skills
 | [`crypto-cycle-position`](skills/crypto-cycle-position/SKILL.md) | 「Where is Bitcoin in its cycle?」 | 价格对 200 周均线、离这轮顶跌了多少、历轮顶底、类似时刻之后历史上发生了什么（N 次里 K 次，对照平时的比例）、美国四年周期和宏观背景 | [周期看板](https://github.com/Balance0014/cycle-board-public)已发布的结论，加 Coinbase 实时币价 |
 | [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | 「Is Algorand quantum-resistant?」「What is Bitcoin doing about quantum computers?」 | 这条链用的签名方案，是默认开启、可选、还是只在测试网，有什么限制，出处和核对日期。不在地图里的链只列一手出处，不评档 | [抗量子区块链地图](https://github.com/Balance0014/post-quantum-blockchains) |
 
-2026 年 11 月 27 日的真实数据样例见[英文说明的 Sample answers](README.md#sample-answers)：防跑路检查是 10:52（UTC）按 0.1.1 规则跑的，另外两个是 10:30。
+2026 年 11 月 27 日的真实数据样例见[英文说明的 Sample answers](README.md#sample-answers)：防跑路检查是 11:10（UTC）用 telegram-rug-checker 自己的卡片代码按同一套规则生成的，另外两个是 10:30。
 
 ## 不是投资建议
 

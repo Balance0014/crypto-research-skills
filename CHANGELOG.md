@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.3 (2026-11-27)
+
+`token-rug-check` and telegram-rug-checker now give the same card, word for word: `rules.md` describes the bot's card code line by line, and a change goes into both.
+
+- The bot gained the renounced-owner switch list and the exchange-wallet note, and its green verdict now reads "No alarms raised".
+- The skill took the bot's wording and order everywhere else: lines follow the order of `rules.md` instead of red flags first; missing-data notes and the verdict lines for a backup source, missing contract checks and an unknown token are the bot's; insider lines give the wallet count; supply drops a trailing ".0" (88T); the 24h change is a whole number; the project description is always quoted when there is one.
+- Added from the bot: "Creator has launched N tokens" from RugCheck's full report.
+- Dropped: RugCheck's own risk list, which overlapped the other checks and needed judgment to de-duplicate, so it couldn't be applied the same way every time.
+- Only two things differ by design: the skill adds the check time to the footer, and only the bot remembers tokens its watch saw rugged.
+- The README samples are the bot's card code run on real data (2026-11-27 11:10 UTC), with the check time added.
+
 ## 0.1.2 (2026-11-27)
 
 - telegram-rug-checker now counts holders (GoPlus only), Solana liquidity lock (all pools, by value) and creator holdings (0.1% of supply or more) the same way as `token-rug-check`, so `rules.md` no longer lists those as differences. Two card lines remain skill-only: the renounced-owner switch list and the exchange-wallet note.

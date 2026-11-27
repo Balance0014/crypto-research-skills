@@ -8,10 +8,10 @@
 <text x="22" y="64" fill="#7ee787">&gt;</text><text x="40" y="64" fill="#ffffff" font-weight="600">Check 0x6982…1933 on Ethereum for rug-pull signs</text>
 <text x="40" y="92" fill="#e3b341" font-weight="600">Caution · 1 warning</text>
 <text x="40" y="114" fill="#d4d4d4">$PEPE (Ethereum) · pool age 1322d · mcap $1.50B</text>
-<circle cx="47" cy="132" r="5" fill="#e3b341"/><text x="62" y="137" fill="#d4d4d4">Top holders own 36% (pool, lockers and burn left out)</text>
-<text x="62" y="159" font-size="13" fill="#8b949e">May include exchange wallets: 9 of 9 have no label (largest 11.9%); GoPlus lists it on Binance and Coinbase</text>
-<circle cx="47" cy="176" r="5" fill="#3fb950"/><text x="62" y="181" fill="#d4d4d4">Not flagged as a honeypot</text>
-<circle cx="47" cy="198" r="5" fill="#3fb950"/><text x="62" y="203" fill="#d4d4d4">Ownership renounced, so nobody can use these owner switches: pause transfers, blacklist wallets</text>
+<circle cx="47" cy="132" r="5" fill="#3fb950"/><text x="62" y="137" fill="#d4d4d4">Not flagged as a honeypot</text>
+<circle cx="47" cy="154" r="5" fill="#3fb950"/><text x="62" y="159" fill="#d4d4d4">Ownership renounced, so nobody can use these owner switches: pause transfers, blacklist wallets</text>
+<circle cx="47" cy="176" r="5" fill="#e3b341"/><text x="62" y="181" fill="#d4d4d4">Top holders own 36% (pool, lockers and burn left out)</text>
+<text x="62" y="203" font-size="13" fill="#8b949e">May include exchange wallets: 9 of 9 have no label (largest 11.9%); GoPlus lists it on Binance and Coinbase</text>
 <circle cx="47" cy="220" r="5" fill="#3fb950"/><text x="62" y="225" fill="#d4d4d4">Liquidity 99% locked or burned · LP-token pools (GoPlus)</text>
 <text x="62" y="247" fill="#8b949e">$23.8M liquidity · 24h vol $851K · 264 buys / 375 sells</text>
 <text x="40" y="269" fill="#8b949e">Data from GoPlus and DexScreener. Not a prediction and not financial advice.</text>

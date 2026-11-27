@@ -40,7 +40,7 @@ What's different from other crypto bots and prompts:
 
 ## Sample answers
 
-Real data from November 27, 2026, laid out the way each skill tells the agent to answer: the rug checks at 10:52 UTC with the 0.1.1 rules, the others at 10:30 UTC.
+Real data from November 27, 2026, laid out the way each skill tells the agent to answer: the rug checks at 11:10 UTC (rendered by telegram-rug-checker's own card code, which uses the same rules, with the check time added), the others at 10:30 UTC.
 
 <details>
 <summary><b>token-rug-check</b> on PEPE (Ethereum) and BONK (Solana)</summary>
@@ -49,36 +49,36 @@ Real data from November 27, 2026, laid out the way each skill tells the agent to
 🟡 Caution · 1 warning
 $PEPE (Ethereum) · pool age 1322d · mcap $1.50B
 
-🟡 Top holders own 36% (pool, lockers and burn left out)
-ℹ️ May include exchange wallets: 9 of 9 have no label (largest 11.9%); GoPlus lists it on Binance and Coinbase
 ✅ Not flagged as a honeypot
 ✅ Ownership renounced, so nobody can use these owner switches: pause transfers, blacklist wallets
-✅ Liquidity 99% locked or burned · LP-token pools (GoPlus)
-👥 580,917 holders (GoPlus)
+🟡 Top holders own 36% (pool, lockers and burn left out)
+ℹ️ May include exchange wallets: 9 of 9 have no label (largest 11.9%); GoPlus lists it on Binance and Coinbase
+👥 580,960 holders (GoPlus)
 🪙 Supply 420.7T
-💧 $23.8M liquidity · 24h vol $874K · 270 buys / 374 sells · 24h +2.7%
+✅ Liquidity 99% locked or burned · LP-token pools (GoPlus)
+💧 $23.8M liquidity · 24h vol $890K · 273 buys / 374 sells · 24h +2%
 🔗 Site https://www.pepe.vip/ · X https://twitter.com/pepecoineth
 
-Data from DexScreener and GoPlus, 2026-11-27 10:52 UTC. Not a prediction and not financial advice.
+Data from GoPlus and DexScreener, 2026-11-27 11:10 UTC. Not a prediction and not financial advice.
 ```
 
 ```text
 🟡 Caution · 2 warnings
-$Bonk (Solana) · pool age 1432d · mcap $194.6M
+$Bonk (Solana) · pool age 1432d · mcap $194.3M
 
+✅ Mint authority revoked
 🟡 Name and logo can be changed
 🟡 Top holders own 41% (pool, lockers and burn left out)
 ℹ️ May include exchange wallets: 10 of 10 have no label (largest 10.4%)
-✅ Mint authority revoked
+👥 1,020,041 holders (GoPlus)
+🪙 Supply 88T
 🔓 Liquidity 21% locked or burned · all pools, by value (RugCheck); LP spread across 94 wallets
 👀 48 linked insider wallets, 0.3% of supply
-👥 1,020,041 holders (GoPlus)
-🪙 Supply 88.0T
+💧 $219K liquidity · 24h vol $119K · 3,818 buys / 3,546 sells · 24h +1%
 📋 Project says: "The Official Bonk Inu token" (unverified)
-💧 $219K liquidity · 24h vol $119K · 3,814 buys / 3,564 sells · 24h +1.1%
 🔗 Site https://www.bonkcoin.com · X https://twitter.com/bonk_inu
 
-Data from DexScreener, GoPlus and RugCheck, 2026-11-27 10:52 UTC. Not a prediction and not financial advice.
+Data from GoPlus, RugCheck and DexScreener, 2026-11-27 11:10 UTC. Not a prediction and not financial advice.
 ```
 
 BONK's card uses RugCheck's full report, which an agent with a shell reads. 94 wallets provide its liquidity, so the low lock share is a fact line rather than a warning, and the creator's leftover 146,082 BONK (far under 0.1% of supply) isn't flagged. Without a shell, the liquidity line stays a warning and the card shows 3.
@@ -147,7 +147,7 @@ Sources checked 2026-11-27. Not a security rating or a price signal.
 | --- | --- | --- | --- |
 | [DexScreener](https://docs.dexscreener.com/api/reference) | Trading pair, liquidity, volume, pool age | none | |
 | [GoPlus](https://docs.gopluslabs.io/) | Honeypot flag, taxes, owner powers, holders, LP lock | none | About 30 calls a minute without a key |
-| [RugCheck](https://rugcheck.xyz) | Solana risk list and LP lock | none | |
+| [RugCheck](https://rugcheck.xyz) | Solana LP lock, insider wallets and creator holdings | none | |
 | [honeypot.is](https://honeypot.is) | Buy and sell simulation on Ethereum, BSC and Base when GoPlus has nothing | none | |
 | [Cycle Board](https://github.com/Balance0014/cycle-board-public) | Cycle statistics, already computed from FRED, Coin Metrics and other public data | none | Published JSON; each board carries its data date |
 | [Coinbase](https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductticker) / [Kraken](https://docs.kraken.com/api/docs/rest-api/get-ticker-information) | Live BTC price | none | |

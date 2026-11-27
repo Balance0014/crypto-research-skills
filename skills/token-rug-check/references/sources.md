@@ -53,12 +53,12 @@ Flags come back as strings: `"1"` means yes, `"0"` means no. On Solana most flag
 
 - Summary (small, works with any fetch tool): `https://api.rugcheck.xyz/v1/tokens/<mint>/report/summary`
 
-Returns `risks` (each with `name`, `description`, `level` of `warn` or `danger`), `score`, `score_normalised` and `lpLockedPct`: the locked or burned share of the token's liquidity across all its pools, weighted by US-dollar value, 0 to 100. (Checked on 2026-11-27 against the full report for BONK: locked dollars over total dollars in all 1,287 pools gave 21.26%, the same as the summary. The deepest single pool read 0%.)
+Returns `risks`, `score` and `score_normalised` (not used: see rules.md) and `lpLockedPct`: the locked or burned share of the token's liquidity across all its pools, weighted by US-dollar value, 0 to 100. (Checked on 2026-11-27 against the full report for BONK: locked dollars over total dollars in all 1,287 pools gave 21.26%, the same as the summary. The deepest single pool read 0%.)
 
-Optional, only with a shell: the full report at `https://api.rugcheck.xyz/v1/tokens/<mint>/report` adds insider wallets, creator holdings and the number of LP providers. Its `totalHolders` counts differently from GoPlus (2,118,440 against 1,020,041 for BONK on 2026-11-27); the card uses GoPlus's count only. It can be several megabytes, so filter it, for example:
+Optional, only with a shell: the full report at `https://api.rugcheck.xyz/v1/tokens/<mint>/report` adds the rugged flag, insider wallets, creator holdings, the creator's other tokens and the number of LP providers. Its `totalHolders` counts differently from GoPlus (2,118,440 against 1,020,041 for BONK on 2026-11-27); the card uses GoPlus's count only. It can be several megabytes, so filter it, for example:
 
 ```text
-curl -s https://api.rugcheck.xyz/v1/tokens/<mint>/report | jq '{rugged, totalHolders, totalLPProviders, creatorBalance, graphInsidersDetected, supply: .token.supply, insiderAmounts: [.insiderNetworks[]?.tokenAmount]}'
+curl -s https://api.rugcheck.xyz/v1/tokens/<mint>/report | jq '{rugged, totalLPProviders, creatorBalance, creatorTokens: (.creatorTokens // [] | length), graphInsidersDetected, supply: .token.supply, insiderAmounts: [.insiderNetworks[]?.tokenAmount]}'
 ```
 
 Any answer other than a 2xx with JSON is a failed lookup. If RugCheck rate-limits you (HTTP 429) or times out, wait a minute before trying again.
