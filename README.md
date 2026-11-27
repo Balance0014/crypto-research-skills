@@ -54,6 +54,7 @@ $PEPE (Ethereum) · pool age 1322d · mcap $1.50B
 ✅ Ownership renounced, so owner-only functions can't be called
 ✅ Liquidity 99% locked or burned
 👥 580,917 holders
+🪙 Supply 420.7T
 💧 $23.8M liquidity · 24h vol $851K · 264 buys / 375 sells · 24h +2%
 🔗 Site https://www.pepe.vip/ · X https://twitter.com/pepecoineth
 
@@ -69,6 +70,7 @@ $Bonk (Solana) · pool age 1432d · mcap $194.5M
 🟡 Only 21% of the liquidity is locked or burned
 ✅ Mint authority revoked
 👥 1,020,041 holders
+🪙 Supply 88.0T
 💧 $219K liquidity · 24h vol $120K · 3,849 buys / 3,566 sells · 24h 0%
 🔗 Site https://www.bonkcoin.com · X https://twitter.com/bonk_inu
 

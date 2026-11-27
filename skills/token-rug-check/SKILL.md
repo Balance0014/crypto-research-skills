@@ -47,6 +47,8 @@ Prefer a fetch that shows you the raw JSON, such as `curl -s <url>` in a shell. 
 $<SYMBOL> (<Chain>) · pool age <age> · mcap <market cap>
 
 <one line per finding, red flags first, then warnings, passed checks and facts>
+👥 <holders> holders
+🪙 Supply <total supply>
 💧 <liquidity> liquidity · 24h vol <volume> · <buys> buys / <sells> sells · 24h <change>%
 🔗 Site <url> · X <url>
 
@@ -60,7 +62,7 @@ Verdict line, from the counts:
 - Else, only when there are at least two passed checks, a trading pair, a liquidity-lock reading and a GoPlus result (plus a RugCheck answer on Solana): `🟢 No alarms raised · <n> checks passed`.
 - Else: `⚠️ No red flags, but too few checks ran to call it clean. Don't read this as safe.` and list what's missing.
 
-Format money as `$32.4M`, `$2.10B`, `$950K`. Pool age is from `pairCreatedAt` in days (`1299d`) or hours under a day. Skip the 24h change if it's ±10,000% or more (that's almost always a stale pool). If the project describes itself, you may quote up to 140 characters as `📋 Project says: "…" (unverified)`.
+Format money in US dollars with a dollar sign: one decimal for millions (32.4M), two for billions (2.10B), none for thousands (950K). Show supply the same way without the sign (420.7T). Pool age is from `pairCreatedAt` in days (`1299d`) or hours under a day. Skip the 24h change if it's ±10,000% or more (that's almost always a stale pool). If the project describes itself, you may quote up to 140 characters as `📋 Project says: "…" (unverified)`.
 
 ## When the user asks for more
 

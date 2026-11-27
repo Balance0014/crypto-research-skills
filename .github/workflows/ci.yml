@@ -42,6 +42,9 @@ jobs:
               assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) and len(name) <= 64, f"{p}: bad name"
               assert 0 < len(desc) <= 1024, f"{p}: description is {len(desc)} characters"
               assert "financial advice" in text or "price signal" in text, f"{p}: no not-advice line"
+              # Claude Code substitutes $0, $1, $2... in a skill body with the invocation's arguments,
+              # so "$2.10B" would reach the agent as "<second word>.10B".
+              assert not re.search(r"\$\d|\$ARGUMENTS", text), f"{p}: $<digit> is an argument placeholder in skills"
               for ref in re.findall(r"\]\((references/[^)]+)\)", text):
                   assert (p.parent / ref).is_file(), f"{p}: missing {ref}"
               print(f"ok {name} ({len(desc)} chars)")
