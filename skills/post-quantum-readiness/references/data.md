@@ -24,7 +24,7 @@ This file is the only place the skill's data addresses are written. To point the
 | `id`, `name`, `ticker` | Identity. `id` names the chain's own file. Tickers are not unique |
 | `group` | `top` (CoinGecko top 100 with a network of its own), `optin` (mainnet opt-in), `native` (post-quantum native), `early` (no mainnet yet) |
 | `stage`, `stage_name` | 0 to 5, see the stage table below |
-| `publicly_broken_parameters` | `yes` when the protocol still accepts a parameter set that has a public break |
+| `publicly_broken_parameters` | `yes` when keys made before an upgrade use parameters that were later publicly broken; nodes still verify those keys so their coins can move, so coins left on them are at risk |
 
 **`chain`** (JSON, a few KB, one file per chain):
 
