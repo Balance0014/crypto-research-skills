@@ -4,7 +4,7 @@ description: Answer "where are we in the Bitcoin or crypto market cycle" with pu
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.3"
+  version: "0.1.4"
   source: https://github.com/Balance0014/crypto-research-skills
   data-from: https://github.com/Balance0014/cycle-board-public
 ---

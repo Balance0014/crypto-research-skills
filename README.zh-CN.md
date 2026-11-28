@@ -36,7 +36,7 @@ npx skills add Balance0014/crypto-research-skills
 | --- | --- | --- | --- |
 | [`token-rug-check`](skills/token-rug-check/SKILL.md) | 「Check `<地址>` for rug-pull signs」 | 是不是蜜罐、买卖税、owner 还能改什么、前十大持仓占比、流动性锁了多少、行情一行，合成一张红黄绿卡片。支持 Solana 以及 Ethereum、BSC、Base、Polygon、Arbitrum、Optimism、Avalanche | DexScreener、GoPlus、RugCheck、honeypot.is |
 | [`crypto-cycle-position`](skills/crypto-cycle-position/SKILL.md) | 「Where is Bitcoin in its cycle?」 | 价格对 200 周均线、离这轮顶跌了多少、历轮顶底、类似时刻之后历史上发生了什么（N 次里 K 次，对照平时的比例）、美国四年周期和宏观背景 | [周期看板](https://github.com/Balance0014/cycle-board-public)已发布的结论，加 Coinbase 实时币价 |
-| [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | 「Is Algorand quantum-resistant?」「What is Bitcoin doing about quantum computers?」 | 这条链用的签名方案，是默认开启、可选、还是只在测试网，有什么限制，出处和核对日期。不在地图里的链只列一手出处，不评档 | [抗量子区块链地图](https://github.com/Balance0014/post-quantum-blockchains) |
+| [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | 「Is Bitcoin quantum-resistant?」「Can I protect my ALGO with post-quantum signatures today?」 | 这条链在 0（还没有公开动作）到 5（默认抗量子）里排第几档，持币人今天能不能用上抗量子签名，用的什么算法，定档的依据和一手出处，核对日期，以及这条链在网站上的页面。网站没收录的链只列一手出处，不定档 | [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) 的数据文件 |
 
 2026 年 11 月 27 日的真实数据样例见[英文说明的 Sample answers](README.md#sample-answers)：防跑路检查是 11:10（UTC）用 telegram-rug-checker 自己的卡片代码按同一套规则生成的，另外两个是 10:30。
 
@@ -56,7 +56,7 @@ npx skills add Balance0014/crypto-research-skills
 - 前十大持仓占比会算进所有没标签的钱包，而交易所钱包常常没标签。可能是这种情况时，卡片会写明。
 - DexScreener 每次最多返回 30 个交易对。池子上百个的币，卡片报的是这 30 个里最深的那个；按代币符号搜索也可能列不全同名的币。
 - 周期看板的公开版是有人跑才更新，不是定时更新。技能会写明数据日期，超过 7 天标「旧」，并补一个实时币价。
-- 抗量子地图只收已经用上抗量子密码的网络。比特币、以太坊这类大链，技能只转述一手出处，不评档。
+- Post-Quantum Blockchains 收录市值最大的那批链，和已经用上抗量子密码的网络，每条按 0 到 5 档评级。网站没收录的链，技能只转述一手出处，不定档。档位说的是持币人今天能用上什么，不是安全评级。
 
 ## 参与
 

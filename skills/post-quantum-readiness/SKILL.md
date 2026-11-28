@@ -1,67 +1,68 @@
 ---
 name: post-quantum-readiness
-description: Report how far a blockchain is on post-quantum (quantum-resistant) cryptography, from the open, source-checked Post-Quantum Blockchains map. For each network it gives the scheme (ML-DSA, Falcon, SPHINCS+/SLH-DSA, XMSS, WOTS+ and others), whether it is on by default, opt-in, a demo or testnet only, its limits, primary sources and the date it was last checked. Use when the user asks whether a coin or chain is quantum-safe or quantum-resistant, which blockchains already use post-quantum signatures, or what Bitcoin, Ethereum and other large chains are doing about quantum computers. Not a security rating and not a price signal.
+description: Report how far a blockchain is on post-quantum (quantum-resistant) cryptography, from the open, source-checked Post-Quantum Blockchains tracker. For each rated chain, from Bitcoin and Ethereum to post-quantum-native networks, it gives the stage from 0 (nothing public) to 5 (post-quantum by default), whether holders can use post-quantum signatures today, the scheme (ML-DSA, Falcon, SPHINCS+/SLH-DSA, XMSS and others), the evidence with its primary source, the review date and the chain's page. Use when the user asks whether a coin or chain is quantum-safe or quantum-resistant, which blockchains already use post-quantum signatures, or what Bitcoin, Ethereum and other large chains are doing about quantum computers. Not a security rating and not a price signal.
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.3"
+  version: "0.1.4"
   source: https://github.com/Balance0014/crypto-research-skills
-  data-from: https://github.com/Balance0014/post-quantum-blockchains
+  data-from: https://balance0014.github.io/post-quantum-blockchains/
 ---
 
 # Post-quantum readiness
 
-Answer "how far is this chain on post-quantum security?" from the [Post-Quantum Blockchains map](https://github.com/Balance0014/post-quantum-blockchains): a maintained list of networks that use post-quantum cryptography, where every claim has a public primary source and every entry shows when it was last checked.
+Answer "how far is this chain on post-quantum security?" from [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/): an open tracker that rates each listed chain on a stage from 0 to 5, from primary sources, and shows when each chain was last reviewed.
 
 ## Ground rules
 
-- **Not a security rating and not a price signal.** Say what is deployed, where, since when and with which limits. Don't call a chain "safe", "the most secure" or "a good investment", and don't predict when quantum computers will break today's signatures.
-- **Live is not the same as planned.** Keep "on mainnet by default", "opt-in", "demo", "testnet" and "proposed" apart. A roadmap date is a plan.
-- **Sources and dates on every claim.** Give the entry's `last_reviewed` date and link its sources. If an entry was last checked more than 90 days ago, say it may have changed.
-- **Pass the caveats on.** Each entry has a `caveat`: known breaks, default settings, things that aren't what they sound like. Include it.
-- **Quote, don't invent.** Use only what the files you fetched say. If something isn't there, say it isn't in the map.
+- **Not a security rating and not a price signal.** A stage says what holders can use today and what has been formally proposed, nothing more. Don't call a chain "safe", "the most secure" or "a good investment", and don't predict when quantum computers will break today's signatures.
+- **Live is not the same as planned.** Keep mainnet, testnet and proposal apart. Plans and target dates are never rated; a roadmap date is a plan.
+- **Sources and dates on every claim.** Give the chain's `last_reviewed` date and its `basis_source`. If a chain was last reviewed more than 90 days ago, say it may have changed.
+- **Say exactly what is broken.** When the evidence mentions a break, name the parameter set it applies to and say which parameters are in use now and whether those have public analysis, as the file states it. Say a whole scheme is broken only if the file says so.
+- **Credit the data.** The data is licensed CC BY-NC 4.0: end every rated answer with the chain's page and the credit from its `attribution`, with both links.
+- **Quote, don't invent.** Use only what the files you fetched say. If something isn't there, say it isn't in the data.
 
 ## How to fetch
 
-Every URL this skill uses is in [references/data.md](references/data.md), and nowhere else. The files are JSON and Markdown on raw.githubusercontent.com (about 20 KB each). Prefer a fetch that shows the raw file (`curl -s <url>` in a shell); with a summarizing web-fetch tool, ask for the exact entry and fields.
-
-## Modes
-
-Read the `major_chain_tracker` row in data.md first.
-
-- **Map-only mode** (its status is `not published`): rate nothing outside the map.
-- **Tracker mode** (it has a URL and the status `live`): for chains the tracker covers, also report the tracker's stage, using the stage definitions from `major_chain_tracker_rules`.
+Every URL this skill uses is in [references/data.md](references/data.md), and nowhere else, together with what each field means. The index is a CSV of about 40 KB, each chain's file is a JSON of a few KB, and the other files are JSON and Markdown of about 20 KB. Prefer a fetch that shows the raw file (`curl -s <url>` in a shell); with a summarizing web-fetch tool, ask for the exact row and fields.
 
 ## Steps
 
-1. **Find the chain.** Fetch `projects` and match the user's chain by `name`, `ticker` or `id`, ignoring case. If the user asks a general question ("which chains use Falcon?", "which ones are post-quantum by default?"), filter all entries instead.
-2. **If it's in the map**, report:
-   - **Status.** Work it out the way the map's charts do. Not on mainnet if `network_status` isn't `mainnet` (say which: testnet, devnet, demo, planned). Opt-in or demo if every use, other than validity proofs, has "opt-in" or "demonstration" in its `scope`. Otherwise it's on the default transaction path.
-   - **What it uses.** Each `crypto_uses` entry: scheme, family, scope. STARK validity proofs prove state; they don't sign transactions, so say that if they're listed.
-   - **Notes and limits.** `signing_note`, `agility_note`, `milestone_note` where relevant, and the `caveat` in full.
-   - **Checked.** `last_reviewed`, and 2 or 3 key sources: look the IDs up in `sources` and link the URLs.
-3. **If it isn't in the map** (for example Bitcoin, Ethereum, Solana):
-   - In tracker mode, if the tracker covers the chain: give its `stage` and `stage_label` with the definition from the rules file, `holder_can_use_today`, `latest_step` with its date, and the milestones' source links.
-   - Otherwise: say the chain isn't in the map, which lists networks that already use post-quantum cryptography, and that no stage is assigned. Then give the primary sources: first any entries for that chain in `resources` (with the date each was checked), then where the chain publishes protocol changes, from [references/primary-sources.md](references/primary-sources.md). You may open those sources and summarize what they say, with numbers, statuses, dates and links, but keep it labelled as "what the sources say", not a rating.
-4. **Close** with one line pointing to the map, and, if the user represents a project that's missing or wrong, the `submit_project` or `report_correction` link.
+1. **Find the chain.** Fetch `chain_index` and match the user's chain by `id`, `name` or `ticker`, ignoring case. Tickers are not unique (two chains use QTC): if more than one row matches, list them with their names and ask which one. If the index can't be fetched, say the stage data couldn't be read, give no stage, and go to step 4.
+2. **Read its file.** Fetch `chain` with the row's `id` and report:
+   - **Stage.** `stage` of 5 and `stage_name` (`.zh` when answering in Chinese), with that stage's meaning from the stage table in data.md.
+   - **Holders today.** What `coverage` means for them, and what `migration` means for coins they already hold (leave it out when it's null).
+   - **What it uses.** `algorithm`, and each scheme's status from `schemes` in words (NIST standard, NIST-selected, unreviewed variant, own construction...).
+   - **Why this stage.** `basis` in full, then `basis_source`.
+   - **Checked.** `last_reviewed`.
+   - If the chain's row in `chain_index` has `publicly_broken_parameters` = `yes`, keep the part of `basis` that says which parameters are broken and which are in use now: don't shorten it.
+   - If the chain is also in `projects`, add its `caveat` as "Limits".
+3. **General questions** ("which chains use Falcon?", "which ones are post-quantum by default?"): filter `projects` as the list of networks that already use post-quantum cryptography, and give each one's stage from `chain_index`. For a question about stages ("which large chains can holders protect on mainnet today?"), filter `chain_index` by `stage` and `group` and say how many rows matched out of how many.
+4. **If the chain isn't in `chain_index`**: say it isn't among the chains Post-Quantum Blockchains rates, so no stage is assigned. Then give the primary sources: first any entries for that chain in `resources` (with the date each was checked), then where the chain publishes protocol changes, from [references/primary-sources.md](references/primary-sources.md). You may open those sources and summarize what they say, with numbers, statuses, dates and links, but keep it labelled as "what the sources say", not a rating.
+5. **Close** with the chain's `page` (`.zh` in Chinese) and the credit, and, if the user represents a project that's missing or wrong, the `submit_project` or `report_correction` link.
 
-## Answer format (chain in the map)
+## Answer format (rated chain)
 
 ```text
-<Name> (<TICKER>) · <status in words> · checked <last_reviewed>
+<one sentence that answers the question from coverage: yes by default / yes, if holders opt in / only on testnet / not yet>
 
-Uses: <scheme> (<family>) for <scope>; ...
-<one or two sentences from the notes>
-Limits: <caveat>
+<Name> (<TICKER>) · stage <stage> of 5, <stage_name> · reviewed <last_reviewed>
 
-Sources: <link>, <link>
-From the Post-Quantum Blockchains map (github.com/Balance0014/post-quantum-blockchains), data as of <snapshot_date>. Not a security rating or a price signal.
+Stage <stage> means: <the stage's meaning from data.md>
+Holders today: <what coverage means>. Coins already held: <what migration means>.
+Uses: <algorithm> (<scheme status in words>; leave the brackets out when `schemes` is only `none`)
+Why this stage: <basis>
+Source: <basis_source>
+Limits: <caveat from projects, only if the chain is there>
+
+Chain page: <page>
+<attribution.text> (<attribution.site>, <attribution.author>). Not a security rating or a price signal.
 ```
 
-## Answer format (chain not in the map, map-only mode)
+## Answer format (chain not rated)
 
 ```text
-<Chain> isn't in the Post-Quantum Blockchains map, which lists networks that already use post-quantum cryptography. No stage is assigned.
+<Chain> isn't among the chains Post-Quantum Blockchains rates, so no stage is assigned.
 
 What the primary sources show:
 - <proposal number and title>: <status as the source states it>, <date>. <one line on what it does and doesn't do>. <link>
@@ -78,4 +79,4 @@ Keep answers short. Offer the full source list if the user wants it.
 "Should I buy QRL because it's quantum-resistant?", "will quantum news pump this coin?", "is it time to sell my Bitcoin before quantum computers arrive?":
 
 - Say plainly that you don't give buy or sell advice and don't judge timing. Post-quantum status says nothing about price.
-- Then give the facts in the usual format: what is deployed, where, since when, with its limits and sources.
+- Then give the facts in the usual format: the stage, what holders can use today, the evidence and its source.

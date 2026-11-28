@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 (2026-11-28)
+
+`post-quantum-readiness` now gives every chain the Post-Quantum Blockchains site rates a stage from 0 to 5, Bitcoin and Ethereum included.
+
+- It finds the chain in the site's `chains.csv`, reads that chain's JSON file and reports the stage with its meaning, whether holders can use post-quantum signatures today, what happens to coins they already hold, the scheme, the sentence the stage rests on with its primary source, the review date, the chain's page and the data credit.
+- A ticker that matches more than one chain gets a question instead of a guess.
+- When the evidence mentions a broken parameter set, the answer names that set and the parameters in use now, as the data states it.
+- `projects.json` still lists the networks that already use post-quantum cryptography and supplies their caveats. Chains the site doesn't rate get primary sources only, as before.
+
 ## 0.1.3 (2026-11-27)
 
 `token-rug-check` and telegram-rug-checker now give the same card, word for word: `rules.md` describes the bot's card code line by line, and a change goes into both.

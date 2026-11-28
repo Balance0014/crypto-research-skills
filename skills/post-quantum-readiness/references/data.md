@@ -4,30 +4,81 @@ This file is the only place the skill's data addresses are written. To point the
 
 | Key | URL | Status |
 | --- | --- | --- |
+| `chain_index` | `https://balance0014.github.io/post-quantum-blockchains/data/chains.csv` | live |
+| `chain` | `https://balance0014.github.io/post-quantum-blockchains/data/chains/<id>.json`, with the chain's `id` from `chain_index` in place of `<id>` | live |
+| `stage_rules` | `https://balance0014.github.io/post-quantum-blockchains/method/` | live |
 | `projects` | `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/data/projects.json` | live |
 | `sources` | `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/data/sources.json` | live |
 | `resources` | `https://raw.githubusercontent.com/Balance0014/post-quantum-blockchains/main/docs/resources.md` | live |
-| `major_chain_tracker` | none | not published |
-| `major_chain_tracker_rules` | none | not published |
 | `submit_project` | `https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=new-project.yml` | live |
 | `report_correction` | `https://github.com/Balance0014/post-quantum-blockchains/issues/new?template=correction.yml` | live |
+| `site_home` | `https://balance0014.github.io/post-quantum-blockchains/` | live |
 | `map_home` | `https://github.com/Balance0014/post-quantum-blockchains` | live |
-
-`major_chain_tracker` is a stage-by-stage tracker for the largest chains (Bitcoin, Ethereum and so on). While its status is `not published`, the skill runs in **map-only mode**: it rates nothing outside the map. Once a URL and the status `live` are filled in, the skill switches to **tracker mode** for chains the tracker covers.
 
 ## What each file holds
 
-**`projects`** (JSON): `snapshot_date` and `projects`, one entry per network that already uses post-quantum cryptography. Fields:
+**`chain_index`** (CSV, about 40 KB): one row per rated chain, from Bitcoin and Ethereum to post-quantum-native networks. Its first three columns are `id`, `name` and `ticker`, so `curl -s <url> | cut -d, -f1-3` lists every chain; read other columns with a CSV parser, because some fields are quoted and contain commas. Columns this skill uses:
+
+| Column | Meaning |
+| --- | --- |
+| `id`, `name`, `ticker` | Identity. `id` names the chain's own file. Tickers are not unique |
+| `group` | `top` (CoinGecko top 100 with a network of its own), `optin` (mainnet opt-in), `native` (post-quantum native), `early` (no mainnet yet) |
+| `stage`, `stage_name` | 0 to 5, see the stage table below |
+| `publicly_broken_parameters` | `yes` when the protocol still accepts a parameter set that has a public break |
+
+**`chain`** (JSON, a few KB, one file per chain):
+
+| Field | Meaning |
+| --- | --- |
+| `stage`, `stage_name.en`, `stage_name.zh` | The stage and its name in English and Chinese |
+| `algorithm.en`, `algorithm.zh` | The post-quantum scheme in words, or what exists instead |
+| `schemes[]` | Each scheme with its status: `std` NIST standard, `sel` NIST-selected but not final, `var` a variant whose version no outside body has reviewed, `hash` stateful hash-based (NIST SP 800-208), `custom` the project's own construction, `none` |
+| `coverage` | Who can use post-quantum signatures today, see the table below |
+| `migration` | How existing coins move under post-quantum protection, see the table below; null when the site records none |
+| `audit` | Whether the post-quantum code has an outside audit: `audited`, `partial`, `none_found`, `unknown`, or null when there is no post-quantum code |
+| `post_quantum_mainnet_since` | The day post-quantum signatures became usable on the current mainnet, or null |
+| `basis.en`, `basis.zh`, `basis_source` | The sentence the stage rests on, and its primary source |
+| `last_reviewed`, `data_checked` | When a person last reviewed this chain; when the network data was read |
+| `page.en`, `page.zh` | The chain's page on the site |
+| `attribution` | The credit to show: `text`, `text_zh`, `site`, `author`. The data is CC BY-NC 4.0 and the credit must appear with both links |
+
+**`stage_rules`** (HTML): the method page, the authority for what each stage means. The table below is copied from it (2026-11-28). If a chain file's `stage_name` doesn't match this table, the method page has changed: read it there instead.
+
+| Stage | Name | What it means |
+| --- | --- | --- |
+| 0 | Nothing public | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
+| 1 | Research | Official research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the official proposal repository yet. |
+| 2 | Formal proposal | A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. |
+| 3 | Testnet | On the chain's official public testnet, holders can authorize a transfer with a post-quantum signature. |
+| 4 | Mainnet opt-in | On mainnet, holders can choose post-quantum protection for their funds at the protocol level. |
+| 5 | Default | New accounts use post-quantum signatures by default, or transfers require them. |
+
+A chain gets the highest stage that primary sources support on the check date. Stages 3 to 5 need a post-quantum way to authorize spending: hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2. Plans and target dates are shown and never rated.
+
+| `coverage` | Can holders use it today? |
+| --- | --- |
+| `default` | Yes. On mainnet, new accounts sign with a post-quantum scheme by default, or every transfer must. |
+| `optin` | Yes, if they choose it. On mainnet, holders can choose post-quantum protection; the default is still classical. |
+| `testnet` | Not on mainnet. Only on the chain's official public testnet. |
+| `none` | No. No post-quantum signing for holders on mainnet or an official testnet. |
+
+| `migration` | Existing coins |
+| --- | --- |
+| `native` | The current mainnet has signed post-quantum since its genesis block, so there are no classical-key coins to move. |
+| `available` | On mainnet today, a holder can move existing coins under post-quantum protection (a new key, account type or address). |
+| `testnet` | A way to move existing coins works only on a public testnet. |
+| `planned` | An official proposal or roadmap describes how existing coins would move; it is not live. |
+| `none` | No published way to move existing coins under post-quantum protection. |
+| `unknown` | Primary and official sources do not settle it. |
+
+**`projects`** (JSON): `snapshot_date` and `projects`, one entry per network that already uses post-quantum cryptography, with more detail per scheme than the chain files. Fields:
 
 | Field | Meaning |
 | --- | --- |
 | `id`, `name`, `ticker` | Identity |
 | `network_status` | `mainnet`, `testnet`, `devnet`, `demo` or `planned` |
-| `consensus` | Consensus type |
 | `crypto_uses[]` | Each use: `scheme` (such as ML-DSA-44, Falcon-512, XMSS, SPHINCS+), `family` (lattice, hash-based, multivariate...) and `scope` (what it's used for: transaction signing, opt-in accounts, validity proofs...) |
-| `chart_cryptography`, `chart_agility`, `chart_note` | Short labels used on the map's charts |
-| `timeline_year`, `timeline_milestone`, `milestone_note` | The milestone shown on the timeline, and what it does and doesn't mean |
-| `signing_note`, `agility_note`, `consensus_note` | Details |
+| `signing_note`, `agility_note`, `milestone_note` | Details |
 | `caveat` | Limits and known problems: read it and pass it on |
 | `last_reviewed` | Date the entry was last checked against its sources |
 | `sources[]` | Source IDs; look each up in `sources` |
@@ -35,5 +86,3 @@ This file is the only place the skill's data addresses are written. To point the
 **`sources`** (JSON): `sources[]`, each with `id`, `url`, `supports` (which claim it backs) and `source_type`.
 
 **`resources`** (Markdown): standards (FIPS 203, 204, 205) and chain proposals such as Bitcoin's BIP-360 and BIP-361, each with a one-line summary and the date it was checked.
-
-**`major_chain_tracker`** (JSON, once published): one entry per chain with `stage`, `stage_label`, `holder_can_use_today`, `latest_step` (`date`, `text`) and `milestones[]` (`name`, `status`, `date`, `source_url`, `verified`). **`major_chain_tracker_rules`** (Markdown) defines the stages; quote the stage definition from there, never from memory.

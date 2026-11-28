@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Crypto research skills for Claude Code: token rug checks, Bitcoin cycle position and post-quantum readiness, from free public data.",
-    "version": "0.1.3"
+    "version": "0.1.4"
   },
   "plugins": [
     {

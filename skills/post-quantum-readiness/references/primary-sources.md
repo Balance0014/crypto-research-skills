@@ -1,6 +1,6 @@
 # Where large chains publish protocol changes
 
-For a chain that isn't in the map (map-only mode), look for its post-quantum work in the places where its protocol changes are actually proposed and merged. Report only what these primary sources say, with links and dates. Don't assign a stage or a score.
+For a chain that isn't in `chain_index` (no stage assigned), look for its post-quantum work in the places where its protocol changes are actually proposed and merged. Report only what these primary sources say, with links and dates. Don't assign a stage or a score.
 
 | Chain | Official proposal track | Other primary sources |
 | --- | --- | --- |
