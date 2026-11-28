@@ -36,7 +36,7 @@ Every URL this skill uses is in [references/data.md](references/data.md), and no
    - **Why this stage.** `basis` in full, then `basis_source`.
    - **Checked.** `last_reviewed`.
    - If the chain's row in `chain_index` has `publicly_broken_parameters` = `yes`, keep the part of `basis` that says which parameters new keys use now and which older keys use parameters that were later broken, and so where the risk is: don't shorten it.
-   - If the chain is also in `projects`, add its `caveat` as "Limits".
+   - If the chain is also in `projects`, add its `caveat` as "Limits", with that entry's own `last_reviewed`. Never date it with the file's `snapshot_date`: entries are re-checked one by one, so the file date can be older than the entry.
 3. **General questions** ("which chains use Falcon?", "which ones are post-quantum by default?"): filter `projects` as the list of networks that already use post-quantum cryptography, and give each one's stage from `chain_index`. For a question about stages ("which large chains can holders protect on mainnet today?"), filter `chain_index` by `stage` and `group` and say how many rows matched out of how many.
 4. **If the chain isn't in `chain_index`**: say it isn't among the chains Post-Quantum Blockchains rates, so no stage is assigned. Then give the primary sources: first any entries for that chain in `resources` (with the date each was checked), then where the chain publishes protocol changes, from [references/primary-sources.md](references/primary-sources.md). You may open those sources and summarize what they say, with numbers, statuses, dates and links, but keep it labelled as "what the sources say", not a rating.
 5. **Close** with the chain's `page` (`.zh` in Chinese) and the credit, and, if the user represents a project that's missing or wrong, the `submit_project` or `report_correction` link.
@@ -53,7 +53,7 @@ Holders today: <what coverage means>. Coins already held: <what migration means>
 Uses: <algorithm> (<scheme status in words>; leave the brackets out when `schemes` is only `none`)
 Why this stage: <basis>
 Source: <basis_source>
-Limits: <caveat from projects, only if the chain is there>
+Limits: <caveat from projects, only if the chain is there> (reviewed <that entry's last_reviewed>)
 
 Chain page: <page>
 <attribution.text> (<attribution.site>, <attribution.author>). Not a security rating or a price signal.

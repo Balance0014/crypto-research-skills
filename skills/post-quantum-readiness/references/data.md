@@ -71,7 +71,7 @@ A chain gets the highest stage that primary sources support on the check date. S
 | `none` | No published way to move existing coins under post-quantum protection. |
 | `unknown` | Primary and official sources do not settle it. |
 
-**`projects`** (JSON): `snapshot_date` and `projects`, one entry per network that already uses post-quantum cryptography, with more detail per scheme than the chain files. Fields:
+**`projects`** (JSON): `snapshot_date` (when the file was first built; entries are re-checked one by one, so date an entry by its own `last_reviewed`) and `projects`, one entry per network that already uses post-quantum cryptography, with more detail per scheme than the chain files. Fields:
 
 | Field | Meaning |
 | --- | --- |
