@@ -1,10 +1,10 @@
 ---
 name: post-quantum-readiness
-description: Report how far a blockchain is on post-quantum (quantum-resistant) cryptography, from the open, source-checked Post-Quantum Blockchains tracker. For each rated chain, from Bitcoin and Ethereum to post-quantum-native networks, it gives the stage from 0 (nothing public) to 5 (post-quantum by default), whether holders can use post-quantum signatures today, the scheme (ML-DSA, Falcon, SPHINCS+/SLH-DSA, XMSS and others), the evidence with its primary source, the review date and the chain's page. Use when the user asks whether a coin or chain is quantum-safe or quantum-resistant, which blockchains already use post-quantum signatures, or what Bitcoin, Ethereum and other large chains are doing about quantum computers. Not a security rating and not a price signal.
+description: Report how far a blockchain is on post-quantum (quantum-resistant) cryptography, from the open, source-checked Post-Quantum Blockchains tracker. For each rated chain, from Bitcoin and Ethereum to post-quantum-native networks, it gives the stage from 0 (nothing public) to 5 (post-quantum signatures by default), whether holders can use post-quantum signatures today, the scheme (ML-DSA, Falcon, SPHINCS+/SLH-DSA, XMSS and others), the evidence with its primary source, the review date and the chain's page. Use when the user asks whether a coin or chain is quantum-safe or quantum-resistant, which blockchains already use post-quantum signatures, or what Bitcoin, Ethereum and other large chains are doing about quantum computers. Not a security rating and not a price signal.
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.4"
+  version: "0.1.5"
   source: https://github.com/Balance0014/crypto-research-skills
   data-from: https://balance0014.github.io/post-quantum-blockchains/
 ---
@@ -15,11 +15,11 @@ Answer "how far is this chain on post-quantum security?" from [Post-Quantum Bloc
 
 ## Ground rules
 
-- **Not a security rating and not a price signal.** A stage says what holders can use today and what has been formally proposed, nothing more. Don't call a chain "safe", "the most secure" or "a good investment", and don't predict when quantum computers will break today's signatures.
+- **Not a security rating and not a price signal.** A stage says what holders can use today and what has been proposed, nothing more. Don't call a chain "safe", "the most secure" or "a good investment", and don't predict when quantum computers will break today's signatures.
 - **Live is not the same as planned.** Keep mainnet, testnet and proposal apart. Plans and target dates are never rated; a roadmap date is a plan.
 - **Sources and dates on every claim.** Give the chain's `last_reviewed` date and its `basis_source`. If a chain was last reviewed more than 90 days ago, say it may have changed.
 - **Say exactly what is broken.** When the evidence mentions a break, name the parameter set it applies to and say which parameters are in use now and whether those have public analysis, as the file states it. Say a whole scheme is broken only if the file says so.
-- **Credit the data.** The data may be reused with credit, under the license each chain file names in `license`: end every rated answer with the chain's page and its `attribution.text` (`text_zh` in Chinese), as written. It already carries the links.
+- **Credit the data.** The data may be reused with credit, under the license each chain file names in `license`: end every rated answer with the chain's page and its `attribution.text` (`text_zh` in Chinese), as written.
 - **Quote, don't invent.** Use only what the files you fetched say. If something isn't there, say it isn't in the data.
 
 ## How to fetch
@@ -30,7 +30,7 @@ Every URL this skill uses is in [references/data.md](references/data.md), and no
 
 1. **Find the chain.** Fetch `chain_index` and match the user's chain by `id`, `name` or `ticker`, ignoring case. Tickers are not unique (two chains use QTC): if more than one row matches, list them with their names and ask which one. If the index can't be fetched, say the stage data couldn't be read, give no stage, and go to step 4.
 2. **Read its file.** Fetch `chain` with the row's `id` and report:
-   - **Stage.** `stage` of 5 and `stage_name` (`.zh` when answering in Chinese), with that stage's meaning from the stage table in data.md.
+   - **Stage.** `stage` of 5 and the file's `stage_name` (`.zh` when answering in Chinese), word for word, with that stage's meaning from the stage table in data.md.
    - **Holders today.** What `coverage` means for them, and what `migration` means for coins they already hold (leave it out when it's null).
    - **What it uses.** `algorithm`, and each scheme's status from `schemes` in words (NIST standard, NIST-selected, unreviewed variant, own construction...).
    - **Why this stage.** `basis` in full, then `basis_source`.

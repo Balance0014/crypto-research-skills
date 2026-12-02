@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.5 (2026-12-02)
+
+Wording and data fixes.
+
+- `post-quantum-readiness` names each stage with the chain file's `stage_name`, word for word, so the site's display names (Proposal for stage 2, 默认抗量子签名 for stage 5) show without a skill change. data.md lists the current names in English and Chinese next to the meanings.
+- data.md describes the credit line as it is: plain text that names the repository and the author's X address, with the URLs in `site`, `repo` and `author`. It also lists the new `nonstd` scheme status.
+- Fewer strong words: "proposed" instead of "formally proposed", "proposal track" instead of "official proposal track" (Bitcoin has no official team), and stage 5 reads "post-quantum signatures by default". The stage, coverage and migration meanings in data.md are copied again from the site's method page (0.7.0), which now says "proposal repository" and "public testnet" without "official". The rules themselves did not change.
+- The README's post-quantum samples are fresh answers on the site's 0.7.0 data.
+- `crypto-cycle-position`: the example base rate is 68%, the Cycle Board's value now.
+
 ## 0.1.4 (2026-11-28)
 
 `post-quantum-readiness` now gives every chain the Post-Quantum Blockchains site rates a stage from 0 to 5, Bitcoin and Ethereum included.

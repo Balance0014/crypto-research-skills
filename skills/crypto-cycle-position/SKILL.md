@@ -4,7 +4,7 @@ description: Answer "where are we in the Bitcoin or crypto market cycle" with pu
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.4"
+  version: "0.1.5"
   source: https://github.com/Balance0014/crypto-research-skills
   data-from: https://github.com/Balance0014/cycle-board-public
 ---
@@ -15,7 +15,7 @@ Tell the user where Bitcoin and the wider market sit in their cycles, using the 
 
 ## Ground rules
 
-- **Not financial advice, not a forecast.** Report what happened in past samples, with the count and the base rate: "higher a year later in 4 of 4 cases since 2014 (base rate 69%)". Never write "will", "is going to", "bullish", "bearish", "a good time to buy" or a price target.
+- **Not financial advice, not a forecast.** Report what happened in past samples, with the count and the base rate: "higher a year later in 4 of 4 cases since 2014 (base rate 68%)". Never write "will", "is going to", "bullish", "bearish", "a good time to buy" or a price target.
 - **Always say how small the sample is.** Many of these patterns rest on 3 to 12 cases. Say so in the same sentence.
 - **Always give the data date.** Every board carries its own `数据截至` (data as of) date in `显示`. Take the date from there, not from the status file. If it is more than 7 days before today, put `STALE` in the header and say the board hasn't been updated since then.
 - **Quote, don't invent.** Every number must come from a file or price response you fetched in this conversation.
