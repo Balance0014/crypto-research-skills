@@ -2,7 +2,7 @@
 
 For a chain that isn't in `chain_index` (no stage assigned), look for its post-quantum work in the places where its protocol changes are actually proposed and merged. Report only what these primary sources say, with links and dates. Don't assign a stage or a score.
 
-| Chain | Official proposal track | Other primary sources |
+| Chain | Proposal track | Other primary sources |
 | --- | --- | --- |
 | Bitcoin | [bitcoin/bips](https://github.com/bitcoin/bips) (BIPs) | [Bitcoin Core](https://github.com/bitcoin/bitcoin) pull requests, the [bitcoindev mailing list](https://groups.google.com/g/bitcoindev) |
 | Ethereum | [ethereum/EIPs](https://github.com/ethereum/EIPs) and [eips.ethereum.org](https://eips.ethereum.org) | [Ethereum Foundation blog](https://blog.ethereum.org), [ethereum/pm](https://github.com/ethereum/pm) (core dev calls) |
@@ -19,7 +19,7 @@ For a chain that isn't in `chain_index` (no stage assigned), look for its post-q
 
 How to report what you find:
 
-- Name each item with its official number and status as the source shows it (for example "BIP-360, Draft"), its date, and a link.
+- Name each item with its number and status as the source shows it (for example "BIP-360, Draft"), its date, and a link.
 - Separate what is **live** (on mainnet, on a public testnet) from what is **proposed** (a draft, an open pull request, research, a roadmap target). A target date is a plan, not progress.
 - Third-party wallets, vaults and press reports aren't the chain's own protocol. Mention them only as such, and only with a primary link.
 - If you can't open a source, say so. Don't fill the gap from memory.

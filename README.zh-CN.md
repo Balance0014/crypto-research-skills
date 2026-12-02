@@ -36,7 +36,7 @@ npx skills add Balance0014/crypto-research-skills
 | --- | --- | --- | --- |
 | [`token-rug-check`](skills/token-rug-check/SKILL.md) | 「Check `<地址>` for rug-pull signs」 | 是不是蜜罐、买卖税、owner 还能改什么、前十大持仓占比、流动性锁了多少、行情一行，合成一张红黄绿卡片。支持 Solana 以及 Ethereum、BSC、Base、Polygon、Arbitrum、Optimism、Avalanche | DexScreener、GoPlus、RugCheck、honeypot.is |
 | [`crypto-cycle-position`](skills/crypto-cycle-position/SKILL.md) | 「Where is Bitcoin in its cycle?」 | 价格对 200 周均线、离这轮顶跌了多少、历轮顶底、类似时刻之后历史上发生了什么（N 次里 K 次，对照平时的比例）、美国四年周期和宏观背景 | [周期看板](https://github.com/Balance0014/cycle-board-public)已发布的结论，加 Coinbase 实时币价 |
-| [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | 「Is Bitcoin quantum-resistant?」「Can I protect my ALGO with post-quantum signatures today?」 | 这条链在 0（还没有公开动作）到 5（默认抗量子）里排第几档，持币人今天能不能用上抗量子签名，用的什么算法，定档的依据和一手出处，核对日期，以及这条链在网站上的页面。网站没收录的链只列一手出处，不定档 | [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) 的数据文件 |
+| [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | 「Is Bitcoin quantum-resistant?」「Can I protect my ALGO with post-quantum signatures today?」 | 这条链在 0（无公开进展）到 5（默认抗量子签名）里排第几档，持币人今天能不能用上抗量子签名，用的什么算法，定档的依据和一手出处，核对日期，以及这条链在网站上的页面。网站没收录的链只列一手出处，不定档 | [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) 的数据文件 |
 
 2026 年 12 月 2 日 11:47（UTC）的真实数据样例见[英文说明的 Sample answers](README.md#sample-answers)；防跑路检查的卡片用 telegram-rug-checker 自己的卡片代码按同一套规则生成。
 
