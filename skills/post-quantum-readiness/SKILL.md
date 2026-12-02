@@ -19,12 +19,12 @@ Answer "how far is this chain on post-quantum security?" from [Post-Quantum Bloc
 - **Live is not the same as planned.** Keep mainnet, testnet and proposal apart. Plans and target dates are never rated; a roadmap date is a plan.
 - **Sources and dates on every claim.** Give the chain's `last_reviewed` date and its `basis_source`. If a chain was last reviewed more than 90 days ago, say it may have changed.
 - **Say exactly what is broken.** When the evidence mentions a break, name the parameter set it applies to and say which parameters are in use now and whether those have public analysis, as the file states it. Say a whole scheme is broken only if the file says so.
-- **Credit the data.** The data is licensed CC BY-NC 4.0: end every rated answer with the chain's page and the credit from its `attribution`, with both links.
+- **Credit the data.** The data may be reused with credit, under the license each chain file names in `license`: end every rated answer with the chain's page and its `attribution.text` (`text_zh` in Chinese), as written. It already carries the links.
 - **Quote, don't invent.** Use only what the files you fetched say. If something isn't there, say it isn't in the data.
 
 ## How to fetch
 
-Every URL this skill uses is in [references/data.md](references/data.md), and nowhere else, together with what each field means. The index is a CSV of about 40 KB, each chain's file is a JSON of a few KB, and the other files are JSON and Markdown of about 20 KB. Prefer a fetch that shows the raw file (`curl -s <url>` in a shell); with a summarizing web-fetch tool, ask for the exact row and fields.
+Every URL this skill uses is in [references/data.md](references/data.md), and nowhere else, together with what each field means. The index is a CSV of under 100 KB, each chain's file is a JSON of a few KB, and the other files are JSON and Markdown of about 20 KB. Prefer a fetch that shows the raw file (`curl -s <url>` in a shell); with a summarizing web-fetch tool, ask for the exact row and fields.
 
 ## Steps
 
@@ -37,7 +37,7 @@ Every URL this skill uses is in [references/data.md](references/data.md), and no
    - **Checked.** `last_reviewed`.
    - If the chain's row in `chain_index` has `publicly_broken_parameters` = `yes`, keep the part of `basis` that says which parameters new keys use now and which older keys use parameters that were later broken, and so where the risk is: don't shorten it.
    - If the chain is also in `projects`, add its `caveat` as "Limits", with that entry's own `last_reviewed`. Never date it with the file's `snapshot_date`: entries are re-checked one by one, so the file date can be older than the entry.
-3. **General questions** ("which chains use Falcon?", "which ones are post-quantum by default?"): filter `projects` as the list of networks that already use post-quantum cryptography, and give each one's stage from `chain_index`. For a question about stages ("which large chains can holders protect on mainnet today?"), filter `chain_index` by `stage` and `group` and say how many rows matched out of how many.
+3. **General questions** ("which chains use Falcon?", "which ones are post-quantum by default?"): filter `projects` as the list of networks that already use post-quantum cryptography, and give each one's stage from `chain_index`. For a question about stages ("which large chains can holders protect on mainnet today?"), filter `chain_index` by `stage` and `category` and say how many rows matched out of how many.
 4. **If the chain isn't in `chain_index`**: say it isn't among the chains Post-Quantum Blockchains rates, so no stage is assigned. Then give the primary sources: first any entries for that chain in `resources` (with the date each was checked), then where the chain publishes protocol changes, from [references/primary-sources.md](references/primary-sources.md). You may open those sources and summarize what they say, with numbers, statuses, dates and links, but keep it labelled as "what the sources say", not a rating.
 5. **Close** with the chain's `page` (`.zh` in Chinese) and the credit, and, if the user represents a project that's missing or wrong, the `submit_project` or `report_correction` link.
 
@@ -56,7 +56,7 @@ Source: <basis_source>
 Limits: <caveat from projects, only if the chain is there> (reviewed <that entry's last_reviewed>)
 
 Chain page: <page>
-<attribution.text> (<attribution.site>, <attribution.author>). Not a security rating or a price signal.
+<attribution.text>. Not a security rating or a price signal.
 ```
 
 ## Answer format (chain not rated)

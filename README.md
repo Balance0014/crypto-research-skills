@@ -40,7 +40,7 @@ What's different from other crypto bots and prompts:
 
 ## Sample answers
 
-Real data from November 27, 2026, laid out the way each skill tells the agent to answer: the rug checks at 11:10 UTC (rendered by telegram-rug-checker's own card code, which uses the same rules, with the check time added), the cycle answer at 10:30 UTC and the post-quantum answers on November 28 at 10:36 UTC.
+Real data from November 27, 2026, laid out the way each skill tells the agent to answer: the rug checks at 11:10 UTC (rendered by telegram-rug-checker's own card code, which uses the same rules, with the check time added), the cycle answer at 10:30 UTC and the post-quantum answers on December 2 at 10:29 UTC.
 
 <details>
 <summary><b>token-rug-check</b> on PEPE (Ethereum) and BONK (Solana)</summary>
@@ -115,37 +115,37 @@ Data: Cycle Board (github.com/Balance0014/cycle-board-public), Coinbase.
 </details>
 
 <details>
-<summary><b>post-quantum-readiness</b>: Bitcoin (stage 2) and Algorand (stage 4)</summary>
+<summary><b>post-quantum-readiness</b>: Bitcoin (stage 2) and QRL (stage 5)</summary>
 
 ```text
-Not yet: Bitcoin holders can't use post-quantum signatures today, on mainnet or on a test network.
+Not yet: holders can't use post-quantum signatures on Bitcoin today.
 
 Bitcoin (BTC) · stage 2 of 5, Formal proposal · reviewed 2026-11-27
 
-Stage 2 means: A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later.
+Stage 2 means: A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a formal protocol specification published by its core team.
 Holders today: No post-quantum signing for holders on mainnet or an official testnet. Coins already held: an official proposal or roadmap describes how existing coins would move; it is not live.
 Uses: None yet. BIP-360 hides keys but adds no signature
 Why this stage: BIP-360 and BIP-361 are merged into the BIPs repository as Draft. Neither adds a post-quantum signature, so stage 3 needs one on a test network.
 Source: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
 
 Chain page: https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin/
-Data: Post-Quantum Blockchains, by Balance Zhao (https://balance0014.github.io/post-quantum-blockchains/, https://x.com/balance0014). Not a security rating or a price signal.
+Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014). Not a security rating or a price signal.
 ```
 
 ```text
-Yes, if holders opt in: Algorand mainnet accepts post-quantum Falcon-1024 accounts, but ordinary Ed25519 accounts are still the default.
+Yes, by default: every QRL 1.x mainnet account has used a post-quantum signature since launch.
 
-Algorand (ALGO) · stage 4 of 5, Mainnet opt-in · reviewed 2026-11-27
+QRL (QRL) · stage 5 of 5, Default · reviewed 2026-11-27
 
-Stage 4 means: On mainnet, holders can choose post-quantum protection for their funds at the protocol level.
-Holders today: Yes, if they choose it. On mainnet, holders can choose post-quantum protection; the default is still classical. Coins already held: On mainnet today, a holder can move existing coins under post-quantum protection (a new key, account type or address).
-Uses: Falcon-1024 accounts (deterministic variant, opt-in); Falcon State Proofs (a variant whose version no outside body has reviewed)
-Why this stage: Since consensus version 42, mainnet accepts native Falcon-1024 accounts: a holder can rekey to a Falcon address and sign with Falcon. Ordinary Ed25519 accounts remain the default.
-Source: https://lora.algokit.io/mainnet/block/64318659
-Limits: State Proofs and account signing have different roles. Consensus participation keys remain classical; app and wallet support still matters.
+Stage 5 means: New accounts use post-quantum signatures by default, or transfers require them.
+Holders today: Yes. On mainnet, new accounts sign with a post-quantum scheme by default, or every transfer must. Coins already held: The current mainnet has signed post-quantum since its genesis block, so there are no classical-key coins to move.
+Uses: XMSS (hash-based, stateful) (stateful hash-based, NIST SP 800-208)
+Why this stage: Every QRL 1.x mainnet account has signed with XMSS since launch in June 2018.
+Source: https://github.com/theQRL/QRL/blob/a98af67d8d525e4ae102f77dc41c0ec0fb66db80/src/qrl/crypto/xmss.py
+Limits: XMSS is stateful. The RFC size example is not QRL transaction serialization. (reviewed 2026-11-28)
 
-Chain page: https://balance0014.github.io/post-quantum-blockchains/chains/algorand/
-Data: Post-Quantum Blockchains, by Balance Zhao (https://balance0014.github.io/post-quantum-blockchains/, https://x.com/balance0014). Not a security rating or a price signal.
+Chain page: https://balance0014.github.io/post-quantum-blockchains/chains/qrl/
+Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014). Not a security rating or a price signal.
 ```
 
 </details>
@@ -160,7 +160,7 @@ Data: Post-Quantum Blockchains, by Balance Zhao (https://balance0014.github.io/p
 | [honeypot.is](https://honeypot.is) | Buy and sell simulation on Ethereum, BSC and Base when GoPlus has nothing | none | |
 | [Cycle Board](https://github.com/Balance0014/cycle-board-public) | Cycle statistics, already computed from FRED, Coin Metrics and other public data | none | Published JSON; each board carries its data date |
 | [Coinbase](https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductticker) / [Kraken](https://docs.kraken.com/api/docs/rest-api/get-ticker-information) | Live BTC price | none | |
-| [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) | Post-quantum stage per chain, the evidence, review dates | none | Every chain it lists gets a stage from 0 to 5, with the evidence, its primary source and a review date. Data CC BY-NC 4.0, shown with its credit |
+| [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) | Post-quantum stage per chain, the evidence, review dates | none | Every chain it lists gets a stage from 0 to 5, with the evidence, its primary source and a review date. Shown with the credit its license asks for |
 
 ## Not financial advice
 

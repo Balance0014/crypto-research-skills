@@ -6,6 +6,7 @@
 
 - It finds the chain in the site's `chains.csv`, reads that chain's JSON file and reports the stage with its meaning, whether holders can use post-quantum signatures today, what happens to coins they already hold, the scheme, the sentence the stage rests on with its primary source, the review date, the chain's page and the data credit.
 - A ticker that matches more than one chain gets a question instead of a guess.
+- The credit is the chain file's own `attribution.text`, quoted as written, and the license is read from the file instead of being written into the skill.
 - When the evidence mentions a broken parameter set, the answer names that set and the parameters in use now, as the data states it.
 - `projects.json` still lists the networks that already use post-quantum cryptography and supplies their caveats. Chains the site doesn't rate get primary sources only, as before.
 
