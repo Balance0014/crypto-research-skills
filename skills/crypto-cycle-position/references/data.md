@@ -34,7 +34,7 @@ In testing on 2026-11-27, these fields disagreed with the board's own data. Don'
 
 ## How fresh is it?
 
-The board's public copy is updated when its maintainer runs it, not on a fixed schedule. Compare each `数据截至` with today and flag anything more than 7 days old as `STALE`.
+The board's public copy is rebuilt by a scheduled job twice a day (05:17 and 23:17 UTC), but each board's sources publish on their own schedules and a failed board keeps its previous version. Compare each `数据截至` with today and flag anything more than 7 days old as `STALE`.
 
 ## Live Bitcoin price
 

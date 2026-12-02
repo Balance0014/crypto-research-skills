@@ -4,7 +4,7 @@
 
 [中文说明](README.zh-CN.md) · MIT · Markdown only: no code to run, no API keys · by [Balance Zhao](https://x.com/balance0014)
 
-![A rug-pull check on PEPE flags one warning (top holders own 36%), and Bitcoin sits at 0.88x its 200-week average, a level after which price was higher a year later in 4 of 4 past cases](docs/demo.svg)
+![A rug-pull check on PEPE flags one warning (top holders own 36%), and Bitcoin sits at 0.87x its 200-week average, a level after which price was higher a year later in 4 of 4 past cases](docs/demo.svg)
 
 ```text
 npx skills add Balance0014/crypto-research-skills
@@ -40,50 +40,50 @@ What's different from other crypto bots and prompts:
 
 ## Sample answers
 
-Real data from November 27, 2026, laid out the way each skill tells the agent to answer: the rug checks at 11:10 UTC (rendered by telegram-rug-checker's own card code, which uses the same rules, with the check time added), the cycle answer at 10:30 UTC and the post-quantum answers on December 2 at 10:29 UTC.
+Real data from December 2, 2026, 11:47 UTC, laid out the way each skill tells the agent to answer (the post-quantum answers carry their own review dates). The rug-check cards are rendered by telegram-rug-checker's own card code, which uses the same rules, with the check time added.
 
 <details>
 <summary><b>token-rug-check</b> on PEPE (Ethereum) and BONK (Solana)</summary>
 
 ```text
 🟡 Caution · 1 warning
-$PEPE (Ethereum) · pool age 1322d · mcap $1.50B
+$PEPE (Ethereum) · pool age 1327d · mcap $1.43B
 
 ✅ Not flagged as a honeypot
 ✅ Ownership renounced, so nobody can use these owner switches: pause transfers, blacklist wallets
 🟡 Top holders own 36% (pool, lockers and burn left out)
 ℹ️ May include exchange wallets: 9 of 9 have no label (largest 11.9%); GoPlus lists it on Binance and Coinbase
-👥 580,960 holders (GoPlus)
+👥 582,729 holders (GoPlus)
 🪙 Supply 420.7T
 ✅ Liquidity 99% locked or burned · LP-token pools (GoPlus)
-💧 $23.8M liquidity · 24h vol $890K · 273 buys / 374 sells · 24h +2%
+💧 $22.9M liquidity · 24h vol $676K · 337 buys / 356 sells · 24h -5%
 🔗 Site https://www.pepe.vip/ · X https://twitter.com/pepecoineth
 
-Data from GoPlus and DexScreener, 2026-11-27 11:10 UTC. Not a prediction and not financial advice.
+Data from GoPlus and DexScreener, 2026-12-02 11:47 UTC. Not a prediction and not financial advice.
 ```
 
 ```text
 🟡 Caution · 2 warnings
-$Bonk (Solana) · pool age 1432d · mcap $194.3M
+$Bonk (Solana) · pool age 1437d · mcap $190.9M
 
 ✅ Mint authority revoked
 🟡 Name and logo can be changed
 🟡 Top holders own 41% (pool, lockers and burn left out)
 ℹ️ May include exchange wallets: 10 of 10 have no label (largest 10.4%)
-👥 1,020,041 holders (GoPlus)
+👥 1,021,234 holders (GoPlus)
 🪙 Supply 88T
 🔓 Liquidity 21% locked or burned · all pools, by value (RugCheck); LP spread across 94 wallets
 👀 48 linked insider wallets, 0.3% of supply
-💧 $219K liquidity · 24h vol $119K · 3,818 buys / 3,546 sells · 24h +1%
+💧 $216K liquidity · 24h vol $2.2M · 32,452 buys / 27,852 sells · 24h -1%
 📋 Project says: "The Official Bonk Inu token" (unverified)
 🔗 Site https://www.bonkcoin.com · X https://twitter.com/bonk_inu
 
-Data from GoPlus, RugCheck and DexScreener, 2026-11-27 11:10 UTC. Not a prediction and not financial advice.
+Data from GoPlus, RugCheck and DexScreener, 2026-12-02 11:47 UTC. Not a prediction and not financial advice.
 ```
 
 BONK's card uses RugCheck's full report, which an agent with a shell reads. 94 wallets provide its liquidity, so the low lock share is a fact line rather than a warning, and the creator's leftover 146,082 BONK (far under 0.1% of supply) isn't flagged. Without a shell, the liquidity line stays a warning and the card shows 3.
 
-PEPE's address also exists on PulseChain, a fork that copied Ethereum's state, and DexScreener returned more PulseChain copies (16) than Ethereum pairs (14). The skill keeps only the chain the user names, or the supported chains, before it picks a pool.
+PEPE's address also exists on PulseChain, a fork that copied Ethereum's state. On December 2, 2026, DexScreener returned 9 PulseChain pairs and 21 Ethereum pairs for it. The skill keeps only the chain the user names, or the supported chains, before it picks a pool.
 
 </details>
 
@@ -91,15 +91,15 @@ PEPE's address also exists on PulseChain, a fork that copied Ethereum's state, a
 <summary><b>crypto-cycle-position</b>: "Where is Bitcoin in its market cycle?"</summary>
 
 ```text
-Bitcoin cycle · Cycle Board data as of 2026-11-24 (board ran 2026-11-25) · live BTC $61,647 (Coinbase, 2026-11-27 10:30 UTC)
+Bitcoin cycle · Cycle Board data as of 2026-11-30 (board ran 2026-12-02) · live BTC $59,932 (Coinbase, 2026-12-02 11:48 UTC)
 
 Where price is
-- $59,791 on Nov 24 = 0.88x its 200-week average (below it). At today's live price, about 0.90x (estimate using the board's average of about $68,268).
-- 52% below this cycle's top ($124,824 close on 2025-10-06), 414 days after the top. Lowest close since: $58,525 on 2026-06-30 (-53%).
+- $59,584 on Nov 30 = 0.87x its 200-week average (below it). At today's live price, about 0.87x (estimate using the board's average of about $68,583).
+- 52% below this cycle's top ($124,824 close on 2025-10-06), 420 days after the top. Lowest close since: $58,525 on 2026-06-30 (-53%).
 - The last three cycle bottoms sat at 0.91x, 1.00x and 0.66x the 200-week average.
 
 What happened after similar moments (historical counts, not a forecast)
-- Broke below the 200-week average: price higher 1 year later in 4 of 4 cases since 2014 (base rate 69%), and 2 years later in 4 of 4 (base rate 80%). Held up better than the base rate, but only 4 cases. After a break, price fell up to a further 29% within the year.
+- Broke below the 200-week average: price higher 1 year later in 4 of 4 cases since 2014 (base rate 68%), and 2 years later in 4 of 4 (base rate 80%). Held up better than the base rate, but only 4 cases. After a break, price fell up to a further 29% within the year.
 - Within a year of the top, fell more than 70% from it in 3 of 4 cycles (base rate 26%). Somewhat better than the base rate, not robust. This cycle's deepest so far is -53%.
 
 Four-year cycle (calendar years)
@@ -177,7 +177,7 @@ What leaves your machine: the token address or chain name you asked about goes t
 - New tokens often have no GoPlus data yet, and the card then says the contract checks are missing.
 - The top-holder share counts every unlabeled wallet, and exchange wallets are often unlabeled. The card says so when that may apply.
 - DexScreener returns at most 30 pairs per request, so for a token with hundreds of pools the card reports the deepest of those 30, and a ticker search may not show every token using that ticker.
-- The Cycle Board's public copy updates when it's run, not on a fixed schedule. The skill shows the data date, marks anything older than 7 days as stale and adds a live price.
+- The Cycle Board's public copy is rebuilt by a scheduled job twice a day (05:17 and 23:17 UTC), and its sources publish on their own schedules. The skill shows the data date, marks anything older than 7 days as stale and adds a live price.
 - Post-Quantum Blockchains rates the largest chains by market cap and the networks that already use post-quantum cryptography. For a chain it doesn't list, the skill gives what the primary sources say, with no stage. A stage says what holders can use today; it isn't a security rating.
 
 ## Contributing

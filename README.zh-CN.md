@@ -4,7 +4,7 @@
 
 [English](README.md) · MIT · 只有 Markdown：没有要运行的代码，不要 API key · by [Balance Zhao](https://x.com/balance0014)
 
-![PEPE 的防跑路检查报出 1 条警告（前十大持仓占 36%）；比特币价格是 200 周均线的 0.88 倍，历史上跌破这条线之后，4 次里 4 次一年后价格更高](docs/demo.svg)
+![PEPE 的防跑路检查报出 1 条警告（前十大持仓占 36%）；比特币价格是 200 周均线的 0.87 倍，历史上跌破这条线之后，4 次里 4 次一年后价格更高](docs/demo.svg)
 
 ```text
 npx skills add Balance0014/crypto-research-skills
@@ -38,7 +38,7 @@ npx skills add Balance0014/crypto-research-skills
 | [`crypto-cycle-position`](skills/crypto-cycle-position/SKILL.md) | 「Where is Bitcoin in its cycle?」 | 价格对 200 周均线、离这轮顶跌了多少、历轮顶底、类似时刻之后历史上发生了什么（N 次里 K 次，对照平时的比例）、美国四年周期和宏观背景 | [周期看板](https://github.com/Balance0014/cycle-board-public)已发布的结论，加 Coinbase 实时币价 |
 | [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | 「Is Bitcoin quantum-resistant?」「Can I protect my ALGO with post-quantum signatures today?」 | 这条链在 0（还没有公开动作）到 5（默认抗量子）里排第几档，持币人今天能不能用上抗量子签名，用的什么算法，定档的依据和一手出处，核对日期，以及这条链在网站上的页面。网站没收录的链只列一手出处，不定档 | [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) 的数据文件 |
 
-2026 年 11 月 27 日的真实数据样例见[英文说明的 Sample answers](README.md#sample-answers)：防跑路检查是 11:10（UTC）用 telegram-rug-checker 自己的卡片代码按同一套规则生成的，另外两个是 10:30。
+2026 年 12 月 2 日 11:47（UTC）的真实数据样例见[英文说明的 Sample answers](README.md#sample-answers)；防跑路检查的卡片用 telegram-rug-checker 自己的卡片代码按同一套规则生成。
 
 ## 不是投资建议
 
@@ -55,7 +55,7 @@ npx skills add Balance0014/crypto-research-skills
 - 新币在 GoPlus 上常常还没数据，这时卡片会写明合约检查缺失。
 - 前十大持仓占比会算进所有没标签的钱包，而交易所钱包常常没标签。可能是这种情况时，卡片会写明。
 - DexScreener 每次最多返回 30 个交易对。池子上百个的币，卡片报的是这 30 个里最深的那个；按代币符号搜索也可能列不全同名的币。
-- 周期看板的公开版是有人跑才更新，不是定时更新。技能会写明数据日期，超过 7 天标「旧」，并补一个实时币价。
+- 周期看板的公开版每天定时重算两次（UTC 05:17 和 23:17），各数据源按各自的时间发布。技能会写明数据日期，超过 7 天标「旧」，并补一个实时币价。
 - Post-Quantum Blockchains 收录市值最大的那批链，和已经用上抗量子密码的网络，每条按 0 到 5 档评级。网站没收录的链，技能只转述一手出处，不定档。档位说的是持币人今天能用上什么，不是安全评级。
 
 ## 参与
