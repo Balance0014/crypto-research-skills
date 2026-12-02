@@ -40,7 +40,7 @@ What's different from other crypto bots and prompts:
 
 ## Sample answers
 
-Real data from December 2, 2026, 11:47 UTC, laid out the way each skill tells the agent to answer (the post-quantum answers carry their own review dates). The rug-check cards are rendered by telegram-rug-checker's own card code, which uses the same rules, with the check time added.
+Real data from December 2, 2026, 11:47 UTC, laid out the way each skill tells the agent to answer (the post-quantum answers were fetched at 22:39 UTC and carry their own review dates). The rug-check cards are rendered by telegram-rug-checker's own card code, which uses the same rules, with the check time added.
 
 <details>
 <summary><b>token-rug-check</b> on PEPE (Ethereum) and BONK (Solana)</summary>
@@ -118,27 +118,27 @@ Data: Cycle Board (github.com/Balance0014/cycle-board-public), Coinbase.
 <summary><b>post-quantum-readiness</b>: Bitcoin (stage 2) and QRL (stage 5)</summary>
 
 ```text
-Not yet: holders can't use post-quantum signatures on Bitcoin today.
+Not yet: Bitcoin holders can't use post-quantum signatures today, on mainnet or on a public testnet.
 
-Bitcoin (BTC) · stage 2 of 5, Formal proposal · reviewed 2026-11-27
+Bitcoin (BTC) · stage 2 of 5, Proposal · reviewed 2026-11-27
 
-Stage 2 means: A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a formal protocol specification published by its core team.
-Holders today: No post-quantum signing for holders on mainnet or an official testnet. Coins already held: an official proposal or roadmap describes how existing coins would move; it is not live.
+Stage 2 means: A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count.
+Holders today: No. No post-quantum signing for holders on mainnet or a public testnet. Coins already held: A proposal or roadmap describes how existing coins would move; it is not live.
 Uses: None yet. BIP-360 hides keys but adds no signature
 Why this stage: BIP-360 and BIP-361 are merged into the BIPs repository as Draft. Neither adds a post-quantum signature, so stage 3 needs one on a test network.
-Source: https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki
+Source: https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki
 
 Chain page: https://balance0014.github.io/post-quantum-blockchains/chains/bitcoin/
 Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchains · by @balance0014 (x.com/balance0014). Not a security rating or a price signal.
 ```
 
 ```text
-Yes, by default: every QRL 1.x mainnet account has used a post-quantum signature since launch.
+Yes, by default: every QRL 1.x mainnet account has signed with a post-quantum scheme since launch.
 
 QRL (QRL) · stage 5 of 5, Default · reviewed 2026-11-27
 
 Stage 5 means: New accounts use post-quantum signatures by default, or transfers require them.
-Holders today: Yes. On mainnet, new accounts sign with a post-quantum scheme by default, or every transfer must. Coins already held: The current mainnet has signed post-quantum since its genesis block, so there are no classical-key coins to move.
+Holders today: Yes. On mainnet, new accounts sign with a post-quantum scheme by default, or every transfer must. Coins already held: the current mainnet has signed post-quantum since its genesis block, so there are no classical-key coins to move.
 Uses: XMSS (hash-based, stateful) (stateful hash-based, NIST SP 800-208)
 Why this stage: Every QRL 1.x mainnet account has signed with XMSS since launch in June 2018.
 Source: https://github.com/theQRL/QRL/blob/a98af67d8d525e4ae102f77dc41c0ec0fb66db80/src/qrl/crypto/xmss.py

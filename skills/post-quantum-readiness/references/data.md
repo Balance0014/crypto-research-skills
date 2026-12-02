@@ -36,7 +36,7 @@ This file is the only place the skill's data addresses are written. To point the
 | `algorithm.en`, `algorithm.zh` | The post-quantum scheme in words, or what exists instead |
 | `schemes[]` | Each scheme with its status: `std` NIST standard, `sel` NIST-selected but not final, `var` a variant whose version no outside body has reviewed, `hash` stateful hash-based (NIST SP 800-208), `nonstd` a published scheme outside the NIST and IETF standards, `custom` the project's own construction, `none` |
 | `coverage` | Who can use post-quantum signatures today, see the table below |
-| `migration` | How existing coins move under post-quantum protection, see the table below; null when the site records none |
+| `migration` | How existing coins move to post-quantum keys, see the table below; null when the site records none |
 | `audit` | Whether the post-quantum code has an outside audit: `audited`, `partial`, `none_found`, `unknown`, or null when there is no post-quantum code |
 | `post_quantum_mainnet_since` | The day post-quantum signatures became usable on the current mainnet, or null |
 | `basis.en`, `basis.zh`, `basis_source` | The sentence the stage rests on, and its primary source |
@@ -46,15 +46,15 @@ This file is the only place the skill's data addresses are written. To point the
 | `attribution` | The credit to show. `text` and `text_zh` are the credit line as plain text: they name the repository and the author's X address but hold no links. `site`, `repo` and `author` are the full URLs, `handle` the X handle |
 | `license` | The terms the data is shared under: `name`, `url`, `commercial_use`. Reuse needs the credit |
 
-**`stage_rules`** (HTML): the method page, the authority for what each stage means. The meanings below are copied from it (2026-12-02). Name a stage with the chain file's `stage_name`, never with a name from this table or from memory: the site renames stages for display without changing the rules. The names here are the ones the site shows from 2026-12-02.
+**`stage_rules`** (HTML): the method page, the authority for what each stage means. The meanings below are copied from it (site version 0.7.0). Name a stage with the chain file's `stage_name`, never with a name from this table or from memory: the site renames stages for display without changing the rules. The names here are the ones the site shows from 0.7.0.
 
 | Stage | Name (en / zh) | What it means |
 | --- | --- | --- |
 | 0 | Nothing public / 无公开进展 | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
-| 1 | Research / 研究阶段 | Official research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the official proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage. |
-| 2 | Proposal / 已有提案 | A quantum-related protocol change is merged into the official proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a formal protocol specification published by its core team. |
-| 3 | Testnet / 仅限测试网 | On the chain's official public testnet, holders can authorize a transfer with a post-quantum signature. |
-| 4 | Mainnet opt-in / 主网可选用 | On mainnet, holders can choose post-quantum protection for their funds at the protocol level. |
+| 1 | Research / 研究阶段 | Research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage. |
+| 2 | Proposal / 已有提案 | A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
+| 3 | Testnet / 仅限测试网 | On the chain's public testnet, holders can authorize a transfer with a post-quantum signature. |
+| 4 | Mainnet opt-in / 主网可选用 | On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3 on the method page). |
 | 5 | Default / 默认抗量子签名 | New accounts use post-quantum signatures by default, or transfers require them. |
 
 A chain gets the highest stage that primary sources support on the check date. Stages 3 to 5 need a post-quantum way to authorize spending: hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2. Plans and target dates are shown and never rated.
@@ -62,18 +62,18 @@ A chain gets the highest stage that primary sources support on the check date. S
 | `coverage` | Can holders use it today? |
 | --- | --- |
 | `default` | Yes. On mainnet, new accounts sign with a post-quantum scheme by default, or every transfer must. |
-| `optin` | Yes, if they choose it. On mainnet, holders can choose post-quantum protection; the default is still classical. |
-| `testnet` | Not on mainnet. Only on the chain's official public testnet. |
-| `none` | No. No post-quantum signing for holders on mainnet or an official testnet. |
+| `optin` | Yes, if they choose it. On mainnet, holders can choose post-quantum signatures; the default is still classical. |
+| `testnet` | Not on mainnet. Only on the chain's public testnet. |
+| `none` | No. No post-quantum signing for holders on mainnet or a public testnet. |
 
 | `migration` | Existing coins |
 | --- | --- |
 | `native` | The current mainnet has signed post-quantum since its genesis block, so there are no classical-key coins to move. |
-| `available` | On mainnet today, a holder can move existing coins under post-quantum protection (a new key, account type or address). |
+| `available` | On mainnet today, a holder can move existing coins to post-quantum keys (a new key, account type or address). |
 | `testnet` | A way to move existing coins works only on a public testnet. |
-| `planned` | An official proposal or roadmap describes how existing coins would move; it is not live. |
-| `none` | No published way to move existing coins under post-quantum protection. |
-| `unknown` | Primary and official sources do not settle it. |
+| `planned` | A proposal or roadmap describes how existing coins would move; it is not live. |
+| `none` | No published way to move existing coins to post-quantum keys. |
+| `unknown` | Primary sources and project statements do not settle it. |
 
 **`projects`** (JSON): `snapshot_date` (when the file was first built; entries are re-checked one by one, so date an entry by its own `last_reviewed`) and `projects`, one entry per network that already uses post-quantum cryptography, with more detail per scheme than the chain files. Fields:
 
