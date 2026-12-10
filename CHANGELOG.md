@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.6 (2026-12-09)
+
+Data-doc fixes, checked against the live data on 2026-12-09.
+
+- `post-quantum-readiness`: data.md and the README now use the tracker's current stage names: 0 No public work / 暂无公开进展, 1 Research / 研究, 2 Proposal / 提案, 3 Testnet / 测试网, 4 Mainnet opt-in / 主网可选, 5 Mainnet default / 主网默认 (the README sample for QRL reads "Mainnet default").
+- The credit: data.md says what the live `attribution.text` holds (the repository as `github.com/Balance0014/post-quantum-blockchains`, the handle and the X address, as plain text), and the skill adds the `repo` URL when the text lacks the repository address.
+- `crypto-cycle-position`: the example base rate stays 68%, which matches the Cycle Board's value today (0.6835 in `board4.json`).
+- Every column the skill reads from `chains.csv` exists in the live header.
+
 ## 0.1.5 (2026-12-02)
 
 Wording and data fixes.
