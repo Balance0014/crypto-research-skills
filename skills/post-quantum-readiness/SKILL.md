@@ -1,10 +1,10 @@
 ---
 name: post-quantum-readiness
-description: Report how far a blockchain is on post-quantum (quantum-resistant) cryptography, from the open, source-checked Post-Quantum Blockchains tracker. For each rated chain, from Bitcoin and Ethereum to post-quantum-native networks, it gives the stage from 0 (nothing public) to 5 (post-quantum signatures by default), whether holders can use post-quantum signatures today, the scheme (ML-DSA, Falcon, SPHINCS+/SLH-DSA, XMSS and others), the evidence with its primary source, the review date and the chain's page. Use when the user asks whether a coin or chain is quantum-safe or quantum-resistant, which blockchains already use post-quantum signatures, or what Bitcoin, Ethereum and other large chains are doing about quantum computers. Not a security rating and not a price signal.
+description: Report how far a blockchain is on post-quantum (quantum-resistant) cryptography, from the open, source-checked Post-Quantum Blockchains tracker. For each rated chain, from Bitcoin and Ethereum to post-quantum-native networks, it gives the stage from 0 (no public work) to 5 (mainnet default), whether holders can use post-quantum signatures today, the scheme (ML-DSA, Falcon, SPHINCS+/SLH-DSA, XMSS and others), the evidence with its primary source, the review date and the chain's page. Use when the user asks whether a coin or chain is quantum-safe or quantum-resistant, which blockchains already use post-quantum signatures, or what Bitcoin, Ethereum and other large chains are doing about quantum computers. Not a security rating and not a price signal.
 license: MIT
 metadata:
   author: Balance Zhao
-  version: "0.1.5"
+  version: "0.1.6"
   source: https://github.com/Balance0014/crypto-research-skills
   data-from: https://balance0014.github.io/post-quantum-blockchains/
 ---
@@ -19,7 +19,7 @@ Answer "how far is this chain on post-quantum security?" from [Post-Quantum Bloc
 - **Live is not the same as planned.** Keep mainnet, testnet and proposal apart. Plans and target dates are never rated; a roadmap date is a plan.
 - **Sources and dates on every claim.** Give the chain's `last_reviewed` date and its `basis_source`. If a chain was last reviewed more than 90 days ago, say it may have changed.
 - **Say exactly what is broken.** When the evidence mentions a break, name the parameter set it applies to and say which parameters are in use now and whether those have public analysis, as the file states it. Say a whole scheme is broken only if the file says so.
-- **Credit the data.** The data may be reused with credit, under the license each chain file names in `license`: end every rated answer with the chain's page and its `attribution.text` (`text_zh` in Chinese), as written.
+- **Credit the data.** The data may be reused with credit, under the license each chain file names in `license`: end every rated answer with the chain's page and its `attribution.text` (`text_zh` in Chinese), as written. The credit must carry the repository address; if the text lacks it, add the `repo` URL after it.
 - **Quote, don't invent.** Use only what the files you fetched say. If something isn't there, say it isn't in the data.
 
 ## How to fetch

@@ -36,7 +36,7 @@ What's different from other crypto bots and prompts:
 | --- | --- | --- | --- |
 | [`token-rug-check`](skills/token-rug-check/SKILL.md) | "Check `<address>` for rug-pull signs" | Honeypot flag, buy and sell tax, what the owner can still change, top-holder share, liquidity lock and a market line, as one red, yellow or green card. Solana plus Ethereum, BSC, Base, Polygon, Arbitrum, Optimism and Avalanche | DexScreener, GoPlus, RugCheck, honeypot.is |
 | [`crypto-cycle-position`](skills/crypto-cycle-position/SKILL.md) | "Where is Bitcoin in its cycle?" | Price against the 200-week average, the drop from the cycle top, past cycles, what happened after similar moments (K of N, next to the base rate), the US four-year cycle and macro context | [Cycle Board](https://github.com/Balance0014/cycle-board-public) results, live price from Coinbase |
-| [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | "Is Bitcoin quantum-resistant?" or "Can I protect my ALGO with post-quantum signatures today?" | The chain's stage from 0 (nothing public) to 5 (post-quantum signatures by default), whether holders can use post-quantum signatures today, the scheme, the evidence with its primary source, the review date and the chain's page. Chains the tracker doesn't rate get primary sources only, with no stage | [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) data files |
+| [`post-quantum-readiness`](skills/post-quantum-readiness/SKILL.md) | "Is Bitcoin quantum-resistant?" or "Can I protect my ALGO with post-quantum signatures today?" | The chain's stage from 0 (no public work) to 5 (mainnet default), whether holders can use post-quantum signatures today, the scheme, the evidence with its primary source, the review date and the chain's page. Chains the tracker doesn't rate get primary sources only, with no stage | [Post-Quantum Blockchains](https://balance0014.github.io/post-quantum-blockchains/) data files |
 
 ## Sample answers
 
@@ -135,7 +135,7 @@ Data: Post-Quantum Blockchains · github.com/Balance0014/post-quantum-blockchain
 ```text
 Yes, by default: every QRL 1.x mainnet account has signed with a post-quantum scheme since launch.
 
-QRL (QRL) · stage 5 of 5, Default · reviewed 2026-11-27
+QRL (QRL) · stage 5 of 5, Mainnet default · reviewed 2026-11-27
 
 Stage 5 means: New accounts use post-quantum signatures by default, or transfers require them.
 Holders today: Yes. On mainnet, new accounts sign with a post-quantum scheme by default, or every transfer must. Coins already held: the current mainnet has signed post-quantum since its genesis block, so there are no classical-key coins to move.

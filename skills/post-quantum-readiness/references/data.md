@@ -43,19 +43,19 @@ This file is the only place the skill's data addresses are written. To point the
 | `last_reviewed`, `data_checked` | When a person last reviewed this chain; when the network data was read |
 | `page.en`, `page.zh` | The chain's page on the site |
 | `category` | As in `chain_index` |
-| `attribution` | The credit to show. `text` and `text_zh` are the credit line as plain text: they name the repository and the author's X address but hold no links. `site`, `repo` and `author` are the full URLs, `handle` the X handle |
+| `attribution` | The credit to show. `text` and `text_zh` are the credit line as plain text: they name the repository as `github.com/Balance0014/post-quantum-blockchains`, the author's handle and X address, as plain text without `https://`. `site`, `repo` and `author` are the full URLs, `handle` the X handle. If `text` lacks the repository address, add `repo` after it |
 | `license` | The terms the data is shared under: `name`, `url`, `commercial_use`. Reuse needs the credit |
 
-**`stage_rules`** (HTML): the method page, the authority for what each stage means. The meanings below are copied from it (site version 0.7.0). Name a stage with the chain file's `stage_name`, never with a name from this table or from memory: the site renames stages for display without changing the rules. The names here are the ones the site shows from 0.7.0.
+**`stage_rules`** (HTML): the method page, the authority for what each stage means. The meanings below are copied from it (site version 0.7.0). Name a stage with the chain file's `stage_name`, never with a name from this table or from memory: the site renames stages for display without changing the rules. The names here are the ones the live data uses (checked against `chains.csv` on 2026-12-09, site data version 0.7.7).
 
 | Stage | Name (en / zh) | What it means |
 | --- | --- | --- |
-| 0 | Nothing public / 无公开进展 | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
-| 1 | Research / 研究阶段 | Research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage. |
-| 2 | Proposal / 已有提案 | A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
-| 3 | Testnet / 仅限测试网 | On the chain's public testnet, holders can authorize a transfer with a post-quantum signature. |
-| 4 | Mainnet opt-in / 主网可选用 | On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3 on the method page). |
-| 5 | Default / 默认抗量子签名 | New accounts use post-quantum signatures by default, or transfers require them. |
+| 0 | No public work / 暂无公开进展 | No public post-quantum research, roadmap or proposal from the core developers, the foundation or the main client teams. |
+| 1 | Research / 研究 | Research, a roadmap, an open proposal or prototype code from the core developers, the foundation or the main client teams exists, but nothing is merged into the proposal repository yet. Outside contributors' proposals are shown on the timeline and do not set a stage. |
+| 2 | Proposal / 提案 | A quantum-related protocol change is merged into the proposal repository (BIP, EIP, ZIP and so on) at Draft status or later. A chain with no public proposal process counts a protocol specification published by its core team. A passing mention of a future quantum measure inside a proposal about something else does not count. |
+| 3 | Testnet / 测试网 | On the chain's public testnet, holders can authorize a transfer with a post-quantum signature. |
+| 4 | Mainnet opt-in / 主网可选 | On mainnet, holders can choose post-quantum signatures for their funds (on Starknet, through account classes; see rule 3 on the method page). |
+| 5 | Mainnet default / 主网默认 | New accounts use post-quantum signatures by default, or transfers require them. |
 
 A chain gets the highest stage that primary sources support on the check date. Stages 3 to 5 need a post-quantum way to authorize spending: hiding public keys or making funds recoverable later is recorded, but caps a chain at stage 2. Plans and target dates are shown and never rated.
 
